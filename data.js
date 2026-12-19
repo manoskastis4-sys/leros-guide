@@ -31,3 +31,47 @@ const lerosData = {
     ["🏛️","Μουσεία Λέρου","Αρχαιολογικά, εκκλησιαστικά και ιστορικά εκθέματα.","https://leros.gr/cat_por/museums/"]
   ]
 };
+lerosData.photos = [
+  {
+    title: "Άλιντα",
+    category: "Παραλίες",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Alinda%2C%20Leros.%20-%20panoramio.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:Alinda_(Leros)"
+  },
+  {
+    title: "Παντέλι",
+    category: "Παραλίες",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Panteli%20evening%20panorama.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:Leros"
+  },
+  {
+    title: "Δύο Λισκάρια",
+    category: "Παραλίες",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dyo%20Liskaria%20beach%20in%20Leros%20island%2C%20Greece%20-%20panoramio.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:Leros"
+  },
+  {
+    title: "Πύργος Μπελλένη",
+    category: "Αξιοθέατα",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Leros%20Belenis%20Tower-01.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:Alinda_(Leros)"
+  },
+  {
+    title: "Λακκί",
+    category: "Περιοχές",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Leros%20veduta%20di%20Platanos%20001.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:Lakki,_Leros"
+  },
+  {
+    title: "Πολεμικό Μουσείο",
+    category: "Ιστορία",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/The%20entrance%20of%20Leros%20War%20Museum.jpg",
+    credit: "Φωτογραφία: Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:History_of_Leros"
+  }
+];
