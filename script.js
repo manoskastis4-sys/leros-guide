@@ -1,60 +1,38 @@
-function searchGoogle() {
-  const input = document.getElementById("search");
-  const query = input.value.trim();
-
-  if (!query) {
-    alert("Γράψε τι ψάχνεις στη Λέρο.");
-    input.focus();
-    return;
-  }
-
-  const searchUrl =
-    "https://www.google.com/search?q=" +
-    encodeURIComponent(query + " Λέρος");
-
-  window.open(searchUrl, "_blank");
+function googleSearch(text){
+  return "https://www.google.com/search?q="+encodeURIComponent(text+" Λέρος");
 }
 
-function toggleMenu() {
-  const menu = document.querySelector(".menu");
+function render(){
+  categoryList.innerHTML=lerosData.categories.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <strong>${x.icon}</strong><b>${x.title}</b><span>Δες επιλογές →</span>
+    </a>`).join("");
 
-  if (!menu) return;
+  beachList.innerHTML=lerosData.beaches.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <b>🏖️ ${x.name}</b><span>${x.description}</span>
+    </a>`).join("");
 
-  if (menu.style.display === "flex") {
-    menu.style.display = "none";
-  } else {
-    menu.style.display = "flex";
-    menu.style.flexDirection = "column";
-    menu.style.position = "absolute";
-    menu.style.top = "70px";
-    menu.style.right = "6%";
-    menu.style.padding = "18px";
-    menu.style.borderRadius = "15px";
-    menu.style.background = "#092f40";
-    menu.style.boxShadow = "0 10px 30px #0005";
-  }
+  hotelList.innerHTML=lerosData.hotels.map(x=>`
+    <article class="card">
+      <b>🏨 ${x.name}</b><span>${x.area}</span>
+      <a target="_blank" href="${x.website}">Επίσημη σελίδα →</a>
+      <a target="_blank" href="${googleSearch(x.name)}">Χάρτης →</a>
+    </article>`).join("");
+
+  attractionList.innerHTML=lerosData.attractions.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <b>🏛️ ${x.name}</b><span>Περισσότερες πληροφορίες →</span>
+    </a>`).join("");
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  const input = document.getElementById("search");
+function searchSite(){
+  const value=searchInput.value.trim();
+  if(value) window.open(googleSearch(value),"_blank");
+}
 
-  if (input) {
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        searchGoogle();
-      }
-    });
-  }
+function toggleMenu(){
+  document.querySelector(".menu").classList.toggle("open");
+}
 
-  const links = document.querySelectorAll(".menu a");
-
-  links.forEach(function (link) {
-    link.addEventListener("click", function () {
-      const menu = document.querySelector(".menu");
-
-      if (window.innerWidth <= 700 && menu) {
-        menu.style.display = "none";
-      }
-    });
-  });
-});
+document.addEventListener("DOMContentLoaded",render);
