@@ -1,42 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
-
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#092f40;--gold:#d8ae68;--cream:#f7f5ef;--text:#173847}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text)}
-nav{position:absolute;z-index:5;top:0;width:100%;padding:25px 7%;display:flex;align-items:center;justify-content:space-between;color:white}
-.logo{font-weight:700;font-size:22px;letter-spacing:2px;color:white;text-decoration:none}
-.logo span{color:var(--gold)}
-.menu{display:flex;gap:26px}
-.menu a{color:white;text-decoration:none;font-size:14px}
-nav button{display:none;background:none;border:0;color:white;font-size:25px}
-.hero{min-height:720px;padding:210px 8% 100px;color:white;background:linear-gradient(90deg,#062c3de8,#062c3d55),url('https://images.unsplash.com/photo-1530841377377-3ff06c0e6f98?auto=format&fit=crop&w=2000&q=90') center/cover}
-.hero-content{max-width:720px}
-.hero small,.label{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px}
-h1{font:700 clamp(48px,8vw,90px)/1.02 'Playfair Display',serif;margin:20px 0}
-h2{text-align:center;font:700 42px 'Playfair Display',serif;margin:12px 0 35px}
-.hero p{max-width:570px;font-size:19px;line-height:1.7}
-.primary,.card,.places a{transition:.25s}
-.primary{display:inline-block;margin-top:28px;padding:15px 25px;border-radius:30px;background:var(--gold);color:var(--text);text-decoration:none;font-weight:700}
-.primary:hover{transform:translateY(-3px);background:#edca8c}
-.search{position:relative;z-index:2;display:flex;gap:12px;max-width:950px;margin:-45px auto 65px;padding:22px;background:white;border-radius:20px;box-shadow:0 15px 45px #092f4022}
-.search input{flex:1;border:1px solid #d8e0df;border-radius:12px;padding:16px;font-size:15px}
-.search button{border:0;border-radius:12px;padding:0 25px;background:var(--blue);color:white;font-weight:700}
-section{padding:35px 8% 80px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;gap:10px;padding:27px 20px;background:white;border-radius:18px;color:var(--text);text-decoration:none;box-shadow:0 8px 25px #092f4015;font-size:35px}
-.card b{font-size:18px}.card span{font-size:14px;color:#718089}
-.card:hover{transform:translateY(-8px);box-shadow:0 15px 30px #092f4030}
-.dark{background:var(--blue);color:white}
-.dark h2{color:white}
-.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
-.places a{padding:42px 20px;border-radius:18px;text-align:center;color:white;text-decoration:none;font-size:20px;font-weight:700;background:linear-gradient(#0005,#0008),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80') center/cover}
-.places a:hover{transform:scale(1.04)}
-.intro{text-align:center;color:#718089;margin:-20px auto 35px}
-iframe{width:100%;height:420px;border:0;border-radius:20px;box-shadow:0 10px 30px #092f4020}
-footer{padding:35px;text-align:center;background:#061f2c;color:white}
-@media(max-width:700px){
-nav{padding:20px 6%}.menu{display:none}nav button{display:block}
-.hero{min-height:650px;padding:175px 7% 80px}
-.search{margin:20px;flex-direction:column}.search button{padding:15px}
-h2{font-size:34px}.cards{grid-template-columns:repeat(2,1fr)}
+function googleSearch(text){
+  return "https://www.google.com/search?q="+encodeURIComponent(text+" Λέρος");
 }
+
+function render(){
+  categoryList.innerHTML=lerosData.categories.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <strong>${x.icon}</strong><b>${x.title}</b><span>Δες επιλογές →</span>
+    </a>`).join("");
+
+  beachList.innerHTML=lerosData.beaches.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <b>🏖️ ${x.name}</b><span>${x.description}</span>
+    </a>`).join("");
+
+  hotelList.innerHTML=lerosData.hotels.map(x=>`
+    <article class="card">
+      <b>🏨 ${x.name}</b><span>${x.area}</span>
+      <a target="_blank" href="${x.website}">Επίσημη σελίδα →</a>
+      <a target="_blank" href="${googleSearch(x.name)}">Χάρτης →</a>
+    </article>`).join("");
+
+  attractionList.innerHTML=lerosData.attractions.map(x=>`
+    <a class="card" target="_blank" href="${googleSearch(x.search)}">
+      <b>🏛️ ${x.name}</b><span>Περισσότερες πληροφορίες →</span>
+    </a>`).join("");
+}
+
+function searchSite(){
+  const value=searchInput.value.trim();
+  if(value) window.open(googleSearch(value),"_blank");
+}
+
+function toggleMenu(){
+  document.querySelector(".menu").classList.toggle("open");
+}
+
+document.addEventListener("DOMContentLoaded",render);
