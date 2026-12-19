@@ -1,35 +1,41 @@
 <!doctype html>
 <html lang="el">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leros Destination</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#294957;background:#faf8f3;line-height:1.6}
-nav{padding:20px 7%;background:#0b3a5b;color:#fff;display:flex;justify-content:space-between}
-nav a{color:#fff;text-decoration:none;margin-left:18px}
-.hero{padding:150px 8%;color:#fff;background:linear-gradient(#0b3a5bcc,#0b3a5b55),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85") center/cover}
-h1{font-size:clamp(45px,8vw,85px);margin:20px 0}
-.hero p{font-size:19px;max-width:560px}
-.btn{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:25px;background:#d1ad70;color:#fff;text-decoration:none;font-weight:bold}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#faf8f3;color:#294957;line-height:1.6}
+nav{position:absolute;z-index:5;width:100%;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;color:white;background:#0b3a5b88;backdrop-filter:blur(12px)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{min-height:680px;padding:190px 8%;color:white;background:linear-gradient(90deg,#0b3a5bdd,#0b3a5b44),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero h1{font-size:clamp(48px,8vw,90px);line-height:1.05;margin:20px 0}
+.hero p{max-width:560px;font-size:19px}
+.btn,button{display:inline-block;margin-top:18px;padding:13px 22px;border:0;border-radius:25px;background:#d1ad70;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+.search{display:flex;gap:10px;max-width:900px;margin:-35px auto 45px;padding:18px;background:white;border-radius:20px;box-shadow:0 10px 30px #0002}
+.search input,.search select{flex:1;padding:14px;border:1px solid #ddd;border-radius:10px;font:inherit}
 section{padding:65px 7%}
 h2{text-align:center;font-size:36px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{padding:24px;border-radius:20px;background:#fff;box-shadow:0 8px 25px #29495718}
-.card:hover{transform:translateY(-5px)}
-.card p{color:#71838a;margin-top:8px}
-.guide-section{background:#f4f0e8}
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1200px;margin:auto}
-.guide-grid article{padding:26px;border-radius:22px;background:#ffffffe6;box-shadow:0 10px 28px #0b3a5b18}
-.guide-grid span{display:block;font-size:35px}
-.guide-grid h3{margin:14px 0 8px;color:#0b3a5b}
-.guide-grid p{color:#71838a;font-size:14px}
-.guide-grid a{display:inline-block;margin-top:16px;color:#a27a43;font-weight:bold;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:22px;border-radius:20px;background:white;box-shadow:0 8px 25px #29495718}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+.card h3{margin:10px 0}
+.card p{color:#71838a}
 .soft{background:#eaf1ef}
+.dark{background:#0b3b59;color:white}
+.dark h2{color:white}
+.guide{background:#f4f0e8}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.guide-grid article{padding:24px;border-radius:20px;background:#ffffffdd;box-shadow:0 8px 25px #29495718}
+.guide-grid span{font-size:34px}
+.guide-grid h3{margin:12px 0;color:#0b3a5b}
+.guide-grid p{color:#71838a}
+.guide-grid a{display:inline-block;margin-top:12px;color:#a27a43;font-weight:bold;text-decoration:none}
 iframe{width:100%;height:350px;border:0;border-radius:20px}
-footer{text-align:center;padding:30px;background:#062c43;color:#fff}
-@media(max-width:650px){nav div{display:none}.hero{padding:130px 7%}}
+footer{text-align:center;padding:32px;background:#062c43;color:white}
+@media(max-width:650px){nav div{display:none}.hero{padding:150px 7%}.search{margin:20px;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -38,53 +44,82 @@ footer{text-align:center;padding:30px;background:#062c43;color:#fff}
 <strong>LEROS DESTINATION</strong>
 <div>
 <a href="#explore">Εξερεύνηση</a>
+<a href="#beaches">Παραλίες</a>
 <a href="#guide">Οδηγός</a>
 <a href="#map">Χάρτης</a>
 </div>
 </nav>
 
 <header class="hero">
-<h1>Ανακάλυψε<br>τη Λέρο</h1>
-<p>Παραλίες, ιστορία, γεύσεις και μοναδικές εμπειρίες.</p>
+<small>Ο premium οδηγός της Λέρου</small>
+<h1>Ανακάλυψε<br>την αυθεντική Λέρο</h1>
+<p>Παραλίες, διαμονή, γεύσεις, ιστορία και μοναδικές εμπειρίες.</p>
 <a class="btn" href="#explore">Ξεκίνα τώρα →</a>
 </header>
 
+<div class="search">
+<input id="search" placeholder="Τι ψάχνεις στη Λέρο;">
+<select id="category">
+<option value="">Όλες οι κατηγορίες</option>
+<option>ξενοδοχεία</option>
+<option>εστιατόρια</option>
+<option>παραλίες</option>
+<option>δραστηριότητες</option>
+<option>καταστήματα</option>
+</select>
+<button onclick="searchLeros()">Αναζήτηση</button>
+</div>
+
 <section id="explore">
-<h2>Εξερεύνησε τη Λέρο</h2>
+<h2>Όλα όσα χρειάζεσαι στη Λέρο</h2>
 <div class="grid">
-<article class="card">
-<h3>🏖️ Παραλίες</h3>
-<p>Άλιντα, Παντέλι, Γούρνα και Ξηρόκαμπος.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/παραλίες+Λέρος">Χάρτης</a>
-</article>
-<article class="card">
-<h3>🏨 Διαμονή</h3>
-<p>Ξενοδοχεία και καταλύματα.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Αναζήτηση</a>
-</article>
-<article class="card">
-<h3>🍽️ Φαγητό</h3>
-<p>Εστιατόρια, καφέ και ταβέρνες.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/εστιατόρια+Λέρος">Εξερεύνηση</a>
-</article>
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/POOL-10.jpg"><h3>🏨 Διαμονή</h3><p>Ξενοδοχεία και καταλύματα.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Εξερεύνηση</a></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"><h3>🍽️ Φαγητό</h3><p>Ταβέρνες, εστιατόρια και καφέ.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/εστιατόρια+Λέρος">Βρες επιλογές</a></article>
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/amazing-crystal-waters.jpg"><h3>🏖️ Παραλίες</h3><p>Άλιντα, Παντέλι, Γούρνα και Ξηρόκαμπος.</p><a class="btn" href="#beaches">Δες παραλίες</a></article>
+</div>
+</section>
+<section id="beaches" class="soft">
+<h2>Παραλίες της Λέρου</h2>
+<div class="grid">
+<article class="card"><h3>🏖️ Άλιντα</h3><p>Καθαρά νερά και εύκολη πρόσβαση.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/Άλιντα+Λέρος">Χάρτης</a></article>
+<article class="card"><h3>🏖️ Παντέλι</h3><p>Γραφικός κόλπος με ταβέρνες.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/Παντέλι+Λέρος">Χάρτης</a></article>
+<article class="card"><h3>🏖️ Γούρνα</h3><p>Ήρεμη παραλία και όμορφο ηλιοβασίλεμα.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/Γούρνα+Λέρος">Χάρτης</a></article>
+<article class="card"><h3>🏖️ Ξηρόκαμπος</h3><p>Νότια ακτή με φυσική ομορφιά.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/Ξηρόκαμπος+Λέρος">Χάρτης</a></article>
 </div>
 </section>
 
-<section id="guide" class="guide-section">
-<h2>Γνώρισε τη Λέρο καλύτερα</h2>
+<section class="guide" id="guide">
+<h2>Γνώρισε καλύτερα τη Λέρο</h2>
 <div class="guide-grid">
-<article><span>🌿</span><h3>Φύση και παραλίες</h3><p>Όρμοι, καθαρά νερά και όμορφα τοπία.</p><a target="_blank" href="https://www.google.com/search?q=παραλίες+Λέρος">Περισσότερα →</a></article>
-<article><span>🏰</span><h3>Κάστρο Παναγίας</h3><p>Ιστορία και πανοραμική θέα στο Αιγαίο.</p><a target="_blank" href="https://www.google.com/maps/search/Κάστρο+Παναγίας+Λέρος">Χάρτης →</a></article>
-<article><span>⚓</span><h3>Λακκί</h3><p>Φυσικό λιμάνι και ξεχωριστή αρχιτεκτονική.</p><a target="_blank" href="https://www.google.com/maps/search/Λακκί+Λέρος">Οδηγίες →</a></article>
-<article><span>⛵</span><h3>Εκδρομές</h3><p>Θάλασσα, καταδύσεις και εξερεύνηση.</p><a target="_blank" href="https://www.google.com/search?q=εκδρομές+Λέρος">Αναζήτηση →</a></article>
+<article><span>🏰</span><h3>Κάστρο Παναγίας</h3><p>Ιστορία και πανοραμική θέα στο Αιγαίο.</p><a target="_blank" href="https://www.google.com/maps/search/Κάστρο+Παναγίας+Λέρος">Οδηγίες →</a></article>
+<article><span>⚓</span><h3>Λακκί</h3><p>Φυσικό λιμάνι και ιδιαίτερη αρχιτεκτονική.</p><a target="_blank" href="https://www.google.com/maps/search/Λακκί+Λέρος">Χάρτης →</a></article>
+<article><span>⛵</span><h3>Εκδρομές</h3><p>Καταδύσεις, σκάφη και θαλάσσιες εμπειρίες.</p><a target="_blank" href="https://www.google.com/search?q=εκδρομές+Λέρος">Αναζήτηση →</a></article>
+<article><span>🎭</span><h3>Πολιτισμός</h3><p>Μουσεία, γιορτές και τοπικές εκδηλώσεις.</p><a target="_blank" href="https://www.google.com/search?q=εκδηλώσεις+Λέρος">Περισσότερα →</a></article>
 </div>
 </section>
 
-<section id="map" class="soft">
+<section class="soft" id="map">
 <h2>Χάρτης Λέρου</h2>
 <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik"></iframe>
 </section>
 
-<footer>© 2026 Leros Destination</footer>
+<section class="dark">
+<h2>Έχεις επιχείρηση στη Λέρο;</h2>
+<p style="text-align:center">Πρόβαλέ την στο Leros Destination.</p>
+<div style="text-align:center"><a class="btn" href="mailto:manoskastis1@gmail.com">Καταχώριση επιχείρησης</a></div>
+</section>
+
+<footer>© 2026 Leros Destination · Η Λέρος στα καλύτερά της</footer>
+
+<script>
+function searchLeros(){
+ const text=document.getElementById("search").value.trim();
+ const category=document.getElementById("category").value;
+ const query=text||category;
+ if(!query){alert("Γράψε τι ψάχνεις ή επίλεξε κατηγορία.");return;}
+ window.open("https://www.google.com/search?q="+encodeURIComponent(query+" Λέρος"),"_blank");
+}
+</script>
+
 </body>
 </html>
