@@ -3,235 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Guide | Οδηγός Λέρου</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#12384a;background:#f7f5ef}
-nav{padding:22px 7%;display:flex;justify-content:space-between;background:#073b59;color:white}
-nav a{color:white;text-decoration:none;margin-left:18px}.logo{font-size:22px;font-weight:bold}
-.hero{padding:130px 8%;color:white;background:linear-gradient(#073b5999,#073b5966),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=90") center/cover}
-h1{font-size:clamp(45px,8vw,85px);margin:0 0 20px}.hero p{font-size:20px}
-.btn{display:inline-block;background:#e2b96d;color:#12384a;padding:15px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
-section{padding:55px 8%}h2{text-align:center;font-size:34px}.intro{text-align:center;color:#687780}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #12384a18}.card img{width:100%;height:160px;object-fit:cover}
-.card div{padding:18px}.card h3{margin:0 0 8px}.card p{color:#687780}
-footer{padding:30px;text-align:center;background:#073b59;color:white}
-</style>
+<title>Leros Guide Premium</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
-<div class="logo">LEROS GUIDE</div>
-<div><a href="#categories">Κατηγορίες</a><a href="#beaches">Παραλίες</a><a href="#map">Χάρτης</a></div>
+  <a class="logo" href="#">LEROS<span>GUIDE</span></a>
+  <div class="menu">
+    <a href="#categories">Κατηγορίες</a>
+    <a href="#beaches">Παραλίες</a>
+    <a href="#experiences">Εμπειρίες</a>
+    <a href="#map">Χάρτης</a>
+  </div>
+  <button onclick="toggleMenu()">☰</button>
 </nav>
 
 <header class="hero">
-<h1>Ανακάλυψε τη Λέρο</h1>
-<p>Παραλίες, γεύσεις, αξιοθέατα και αυθεντικές εμπειρίες στο νησί του Αιγαίου.</p>
-<a class="btn" href="#categories">Ξεκίνα την εξερεύνηση</a>
+  <div class="hero-content">
+    <small>Ο premium οδηγός της Λέρου</small>
+    <h1>Ανακάλυψε<br>την αυθεντική Λέρο</h1>
+    <p>Βρες παραλίες, επιχειρήσεις, γεύσεις, αξιοθέατα και μοναδικές εμπειρίες.</p>
+    <a class="primary" href="#categories">Ξεκίνα την εξερεύνηση →</a>
+  </div>
 </header>
 
+<section class="search">
+  <input id="search" placeholder="Τι ψάχνεις στη Λέρο;">
+  <button onclick="searchGoogle()">Αναζήτηση</button>
+</section>
+
 <section id="categories">
-<h2>Όλα για τη Λέρο</h2>
-<p class="intro">Πάτησε σε μια κατηγορία για να βρεις επιχειρήσεις, σημεία και πληροφορίες.</p>
-
-<div class="grid">
-
-<article class="card"><div>
-<h3>🏨 Διαμονή</h3>
-<p>Ξενοδοχεία, δωμάτια και καταλύματα.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Άνοιγμα στον χάρτη</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🍽️ Εστιατόρια</h3>
-<p>Ταβέρνες, εστιατόρια, καφέ και μπαρ.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/εστιατόρια+Λέρος">Βρες επιλογές</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🏖️ Παραλίες</h3>
-<p>Άλιντα, Παντέλι, Γούρνα, Ξηρόκαμπος και άλλες.</p>
-<a class="btn" target="_blank" href="https://www.google.com/search?q=παραλίες+Λέρου">Δες τις παραλίες</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🏛️ Αξιοθέατα</h3>
-<p>Κάστρο, Αγία Μαρίνα, Λακκί και μουσεία.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/αξιοθέατα+Λέρος">Εξερεύνηση</a>
-</div></article>
-
-<article class="card"><div>
-<h3>⛵ Δραστηριότητες</h3>
-<p>Σκάφη, καταδύσεις, εκδρομές και πεζοπορία.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/δραστηριότητες+Λέρος">Βρες δραστηριότητες</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🚕 Μετακινήσεις</h3>
-<p>Ταξί, ενοικιάσεις αυτοκινήτων και μηχανών.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/ενοικιάσεις+αυτοκινήτων+Λέρος">Δες υπηρεσίες</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🛍️ Καταστήματα</h3>
-<p>Αγορές, σουβενίρ, σούπερ μάρκετ και τοπικά προϊόντα.</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/καταστήματα+Λέρος">Βρες καταστήματα</a>
-</div></article>
-
-<article class="card"><div>
-<h3>🩺 Χρήσιμες υπηρεσίες</h3>
-<p>Φαρμακεία, γιατροί, ΑΤΜ και πρατήρια καυσίμων.</p>
-<a class="btn" target="_blank" href="https://www.google.com/search?q=χρήσιμες+υπηρεσίες+Λέρος">Αναζήτηση</a>
-</div></article>
-
-</div>
+  <small class="label">Εξερεύνησε το νησί</small>
+  <h2>Όλα όσα χρειάζεσαι</h2>
+  <div class="cards">
+    <a class="card" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος" target="_blank">🏨<b>Διαμονή</b><span>Ξενοδοχεία και δωμάτια</span></a>
+    <a class="card" href="https://www.google.com/maps/search/εστιατόρια+Λέρος" target="_blank">🍽️<b>Φαγητό & ποτό</b><span>Ταβέρνες, καφέ και μπαρ</span></a>
+    <a class="card" href="#beaches">🏖️<b>Παραλίες</b><span>Κόλποι και κρυστάλλινα νερά</span></a>
+    <a class="card" href="https://www.google.com/maps/search/αξιοθέατα+Λέρος" target="_blank">🏛️<b>Αξιοθέατα</b><span>Ιστορία και πολιτισμός</span></a>
+    <a class="card" href="https://www.google.com/maps/search/δραστηριότητες+Λέρος" target="_blank">⛵<b>Δραστηριότητες</b><span>Εκδρομές και εμπειρίες</span></a>
+    <a class="card" href="#map">📍<b>Χάρτης</b><span>Βρες κάθε σημείο</span></a>
+  </div>
 </section>
 
-
-<div class="grid">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85">
-<div><h3>Άλιντα</h3><p>Οργανωμένη παραλία, ιδανική για οικογένειες και χαλάρωση.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=900&q=85">
-<div><h3>Παντέλι</h3><p>Όμορφη παραλία κοντά σε ταβέρνες και παραδοσιακούς οικισμούς.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=85">
-<div><h3>Γούρνα</h3><p>Ήρεμος κόλπος με αμμουδιά και υπέροχο ηλιοβασίλεμα.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85">
-<div><h3>Ξηρόκαμπος</h3><p>Κρυστάλλινα νερά και φυσικό τοπίο στη νότια Λέρο.</p></div>
-</article>
-</div>
+<section id="beaches" class="dark">
+  <small class="label">Οι επιλογές μας</small>
+  <h2>Παραλίες της Λέρου</h2>
+  <div class="places">
+    <a href="https://www.google.com/maps/search/παραλία+Άλιντα+Λέρος" target="_blank">Άλιντα</a>
+    <a href="https://www.google.com/maps/search/παραλία+Παντέλι+Λέρος" target="_blank">Παντέλι</a>
+    <a href="https://www.google.com/maps/search/παραλία+Γούρνα+Λέρος" target="_blank">Γούρνα</a>
+    <a href="https://www.google.com/maps/search/παραλία+Ξηρόκαμπος+Λέρος" target="_blank">Ξηρόκαμπος</a>
+  </div>
 </section>
 
-<section id="attractions" style="background:#e8f1f0">
-<h2>Αξιοθέατα και εμπειρίες</h2>
-<p class="intro">Γνώρισε την ιστορία και την αυθεντική ομορφιά του νησιού.</p>
-
-<div class="grid">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85">
-<div><h3>Κάστρο της Λέρου</h3><p>Ένα από τα σημαντικότερα ιστορικά σημεία του νησιού.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=900&q=85">
-<div><h3>Αγία Μαρίνα</h3><p>Παραδοσιακός οικισμός με όμορφο λιμάνι και αρχοντικά.</p></div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85">
-<div><h3>Λακκί</h3><p>Μοναδική αρχιτεκτονική και σημαντική ναυτική ιστορία.</p></div>
-</article>
-</div>
-</section>
-<section id="business">
-<h2>Προτεινόμενες επιλογές</h2>
-<p class="intro">Δείγματα κατηγοριών για τις επιχειρήσεις της Λέρου.</p>
-
-<div class="grid">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85">
-<div>
-<h3>Διαμονή στη Λέρο</h3>
-<p>Ξενοδοχεία, ενοικιαζόμενα δωμάτια και κατοικίες.</p>
-<a class="btn" href="mailto:manoskastis1@gmail.com">Περισσότερα</a>
-</div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85">
-<div>
-<h3>Εστιατόρια και ταβέρνες</h3>
-<p>Τοπικές γεύσεις, θαλασσινά και παραδοσιακά πιάτα.</p>
-<a class="btn" href="mailto:manoskastis1@gmail.com">Περισσότερα</a>
-</div>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85">
-<div>
-<h3>Δραστηριότητες</h3>
-<p>Εκδρομές, σκάφη, καταδύσεις και πεζοπορικές διαδρομές.</p>
-<a class="btn" href="mailto:manoskastis1@gmail.com">Περισσότερα</a>
-</div>
-</article>
-</div>
+<section id="experiences">
+  <h2>Ζήσε τη Λέρο</h2>
+  <p class="intro">Αυθεντικές εμπειρίες, τοπικές γεύσεις και όμορφες διαδρομές.</p>
 </section>
 
-<section id="map" style="background:#e8f1f0">
-<h2>Χάρτης της Λέρου</h2>
-<p class="intro">Βρες εύκολα τις περιοχές και τα σημεία ενδιαφέροντος.</p>
-
-<div style="border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #12384a22">
-<iframe
-src="https://www.google.com/maps?q=Leros,Greece&output=embed"
-width="100%"
-height="380"
-style="border:0"
-loading="lazy">
-</iframe>
-</div>
+<section id="map">
+  <h2>Χάρτης Λέρου</h2>
+  <iframe src="https://www.google.com/maps?q=Leros,Greece&output=embed" loading="lazy"></iframe>
 </section>
 
-<section id="events">
-<h2>Εκδηλώσεις και νέα</h2>
-<p class="intro">Πρόσθεσε εδώ τις πραγματικές εκδηλώσεις της Λέρου.</p>
-
-<div class="grid">
-<article class="card">
-<div>
-<h3>Τοπικές γιορτές</h3>
-<p>Παραδοσιακή μουσική, χορός και τοπικές γεύσεις.</p>
-</div>
-</article>
-
-<article class="card">
-<div>
-<h3>Πολιτιστικές εκδηλώσεις</h3>
-<p>Εκθέσεις, συναυλίες και δράσεις σε όλο το νησί.</p>
-</div>
-</article>
-
-<article class="card">
-<div>
-<h3>Θαλάσσιες δραστηριότητες</h3>
-<p>Εκδρομές και εμπειρίες στο Αιγαίο.</p>
-</div>
-</article>
-</div>
-</section>
-
-<section style="background:#073b59;color:white;text-align:center">
-<h2 style="color:white">Έχεις επιχείρηση στη Λέρο;</h2>
-<p style="margin:18px auto;max-width:600px">
-Πρόβαλε την επιχείρησή σου στο Leros Guide και επικοινώνησε με επισκέπτες από όλο τον κόσμο.
-</p>
-<a class="btn" href="mailto:manoskastis1@gmail.com">
-Καταχώρισε την επιχείρησή σου
-</a>
-</section>
-
-<footer>
-<p><strong>LEROS GUIDE</strong></p>
-<p>Ο premium οδηγός της Λέρου</p>
-<p style="margin-top:12px">
-<a href="#categories" style="color:white">Κατηγορίες</a> ·
-<a href="#beaches" style="color:white">Παραλίες</a> ·
-<a href="#map" style="color:white">Χάρτης</a>
-</p>
-<p style="margin-top:18px">© 2026 Leros Guide</p>
-</footer>
-
+<footer>© 2026 Leros Guide · Η Λέρος στα καλύτερά της</footer>
+<script src="script.js"></script>
 </body>
 </html>
-
-  
