@@ -1,384 +1,120 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+const lerosData = {
+  categories: [
+    {
+      icon: "🏨",
+      title: "Διαμονή",
+      text: "Ξενοδοχεία, δωμάτια και καταλύματα.",
+      search: "ξενοδοχεία Λέρος",
+      image: "https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/POOL-10.jpg"
+    },
+    {
+      icon: "🍽️",
+      title: "Φαγητό και Ποτό",
+      text: "Ταβέρνες, εστιατόρια, καφέ και μπαρ.",
+      search: "εστιατόρια Λέρος",
+      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      icon: "🏖️",
+      title: "Παραλίες",
+      text: "Κόλποι, καθαρά νερά και καλοκαιρινές στιγμές.",
+      search: "παραλίες Λέρος",
+      image: "https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/amazing-crystal-waters.jpg"
+    },
+    {
+      icon: "⛵",
+      title: "Εμπειρίες",
+      text: "Εκδρομές, καταδύσεις και δραστηριότητες.",
+      search: "δραστηριότητες Λέρος",
+      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      icon: "🚗",
+      title: "Μετακινήσεις",
+      text: "Ταξί, ενοικιάσεις αυτοκινήτων και μηχανών.",
+      search: "ενοικιάσεις αυτοκινήτων Λέρος",
+      image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=85"
+    }
+  ],
 
-:root{
-  --navy:#294957;
-  --deep:#183d4b;
-  --blue:#8eafb5;
-  --soft:#e8f0ee;
-  --cream:#faf8f3;
-  --gold:#c8a36a;
-  --text:#304b56;
-  --muted:#7c8c90;
-  --white:#fff;
-  --shadow:0 18px 45px rgba(41,73,87,.12);
-}
+  local: [
+    {
+      title: "Καταστήματα",
+      text: "Τοπικά προϊόντα, δώρα και αγορές.",
+      search: "καταστήματα Λέρος",
+      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      title: "Χρήσιμες υπηρεσίες",
+      text: "Φαρμακεία, γιατροί, ΑΤΜ και πρατήρια.",
+      search: "χρήσιμες υπηρεσίες Λέρος",
+      image: "https://images.unsplash.com/photo-1580281658223-9b93f18ae9ae?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      title: "Ευεξία",
+      text: "Spa, γυμναστήρια και στιγμές χαλάρωσης.",
+      search: "spa ευεξία Λέρος",
+      image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      title: "Αξιοθέατα",
+      text: "Ιστορία, μουσεία και πολιτισμός.",
+      search: "αξιοθέατα Λέρος",
+      image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85"
+    }
+  ],
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+  beaches: [
+    {
+      name: "Άλιντα",
+      text: "Όμορφη παραλία με καθαρά νερά.",
+      search: "παραλία Άλιντα Λέρος"
+    },
+    {
+      name: "Παντέλι",
+      text: "Γραφικός κόλπος με εστιατόρια και ψαροταβέρνες.",
+      search: "παραλία Παντέλι Λέρος"
+    },
+    {
+      name: "Γούρνα",
+      text: "Ήρεμη παραλία για χαλάρωση και ηλιοβασίλεμα.",
+      search: "παραλία Γούρνα Λέρος"
+    },
+    {
+      name: "Ξηρόκαμπος",
+      text: "Νότια ακτή με φυσική ομορφιά.",
+      search: "παραλία Ξηρόκαμπος Λέρος"
+    },
+    {
+      name: "Δύο Λισκάρια",
+      text: "Μικρός προστατευμένος όρμος.",
+      search: "Δύο Λισκάρια Λέρος"
+    },
+    {
+      name: "Αγία Κιουρά",
+      text: "Ήσυχο σημείο με αυθεντικό τοπίο.",
+      search: "Αγία Κιουρά Λέρος"
+    }
+  ],
 
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  background:var(--cream);
-  color:var(--text);
-  font-family:"DM Sans",sans-serif;
-  line-height:1.6;
-}
-
-.hero{
-  min-height:760px;
-  padding:220px 8% 110px;
-  color:white;
-  background:
-    linear-gradient(90deg,rgba(24,61,75,.9),rgba(24,61,75,.35)),
-    url("https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/slider1.jpg")
-    center/cover;
-}
-
-nav{
-  position:absolute;
-  top:0;
-  left:0;
-  z-index:10;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:25px 7%;
-  background:rgba(24,61,75,.3);
-  border-bottom:1px solid rgba(255,255,255,.2);
-  backdrop-filter:blur(14px);
-}
-
-.logo{
-  color:white;
-  text-decoration:none;
-  font-size:21px;
-  font-weight:700;
-  letter-spacing:3px;
-}
-
-.logo span{
-  color:#e6c995;
-}
-
-.nav-links{
-  display:flex;
-  gap:24px;
-}
-
-.nav-links a{
-  color:white;
-  text-decoration:none;
-  font-size:14px;
-  transition:.25s;
-}
-
-.nav-links a:hover{
-  color:#e6c995;
-}
-
-.menu-button{
-  display:none;
-  border:1px solid rgba(255,255,255,.5);
-  border-radius:50%;
-  padding:8px 11px;
-  background:transparent;
-  color:white;
-  font-size:20px;
-  cursor:pointer;
-}
-
-.hero-content{
-  max-width:720px;
-}
-
-.hero small,
-.label{
-  color:#e6c995;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-
-.hero h1{
-  max-width:750px;
-  margin:22px 0;
-  font:700 clamp(50px,8vw,94px)/1.02 "Playfair Display",serif;
-}
-
-.hero h1 em{
-  color:#f0d8a6;
-  font-style:normal;
-}
-
-.hero p{
-  max-width:570px;
-  font-size:19px;
-  line-height:1.8;
-}
-
-.button,
-.search-box button{
-  display:inline-block;
-  margin-top:24px;
-  padding:14px 24px;
-  border:0;
-  border-radius:30px;
-  background:var(--gold);
-  color:white;
-  font:600 14px "DM Sans",sans-serif;
-  text-decoration:none;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.button:hover,
-.search-box button:hover{
-  background:#a9824c;
-  transform:translateY(-3px);
-}
-
-.search-box{
-  position:relative;
-  z-index:3;
-  display:flex;
-  gap:12px;
-  max-width:1000px;
-  margin:-48px auto 70px;
-  padding:22px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:22px;
-  background:rgba(255,255,255,.94);
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(12px);
-}
-
-.search-box input,
-.search-box select{
-  flex:1;
-  min-width:0;
-  padding:15px;
-  border:1px solid #d8e2e1;
-  border-radius:12px;
-  background:white;
-  color:var(--text);
-  font:inherit;
-}
-
-.search-box button{
-  margin:0;
-  white-space:nowrap;
-}
-
-main section{
-  padding:45px 8% 85px;
-}
-
-h2{
-  margin:12px 0 34px;
-  color:var(--navy);
-  text-align:center;
-  font:700 42px "Playfair Display",serif;
-}
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:22px;
-}
-
-.card{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  overflow:hidden;
-  border:1px solid rgba(120,158,170,.16);
-  border-radius:22px;
-  background:white;
-  color:var(--text);
-  text-decoration:none;
-  box-shadow:0 10px 30px rgba(41,73,87,.08);
-  transition:.3s;
-}
-
-.card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 45px rgba(41,73,87,.18);
-}
-
-.card > img{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-}
-
-.card-content{
-  padding:22px;
-}
-
-.card h3,
-.card p,
-.card a{
-  margin-left:22px;
-  margin-right:22px;
-}
-
-.card h3{
-  margin-top:20px;
-  font-size:19px;
-}
-
-.card p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-}
-
-.card .button{
-  align-self:flex-start;
-  margin-bottom:20px;
-}
-
-.card-icon{
-  padding:25px 22px 0;
-  font-size:38px;
-}
-
-.card > strong{
-  padding:25px 22px 0;
-  font-size:38px;
-}
-
-.card > span{
-  padding:0 22px 22px;
-  color:#a27a43;
-  font-size:14px;
-  font-weight:700;
-}
-
-.soft{
-  background:var(--soft);
-}
-
-.dark{
-  background:var(--deep);
-  color:white;
-}
-
-.dark h2{
-  color:white;
-}
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:22px;
-}
-
-.gallery-item{
-  overflow:hidden;
-  margin:0;
-  border-radius:22px;
-  background:white;
-  box-shadow:var(--shadow);
-}
-
-.gallery-item img{
-  display:block;
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  cursor:pointer;
-  transition:.4s;
-}
-
-.gallery-item img:hover{
-  transform:scale(1.06);
-}
-
-.gallery-item figcaption{
-  padding:16px;
-  font-weight:600;
-}
-
-iframe{
-  width:100%;
-  height:430px;
-  border:0;
-  border-radius:22px;
-  box-shadow:var(--shadow);
-}
-
-.contact{
-  text-align:center;
-}
-
-.contact p{
-  color:var(--muted);
-}
-
-footer{
-  padding:40px 20px;
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  line-height:1.8;
-}
-
-@media(max-width:750px){
-
-  .hero{
-    min-height:680px;
-    padding:180px 7% 90px;
-  }
-
-  nav{
-    padding:20px 6%;
-  }
-
-  .nav-links{
-    display:none;
-  }
-
-  .nav-links.open{
-    position:absolute;
-    top:75px;
-    right:6%;
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-    min-width:190px;
-    padding:20px;
-    border-radius:16px;
-    background:var(--deep);
-    box-shadow:0 15px 35px rgba(0,0,0,.25);
-  }
-
-  .menu-button{
-    display:block;
-  }
-
-  .search-box{
-    flex-direction:column;
-    margin:20px;
-  }
-
-  .search-box button{
-    padding:15px;
-  }
-
-  main section{
-    padding:38px 6% 65px;
-  }
-
-  h2{
-    font-size:34px;
-  }
-}
+  events: [
+    {
+      date: "ΙΟΥΛ",
+      title: "Πολιτιστικές εκδηλώσεις",
+      text: "Μουσική, χορός και τοπικές δράσεις.",
+      search: "εκδηλώσεις Λέρος"
+    },
+    {
+      date: "SUMMER",
+      title: "Θαλάσσιες εκδρομές",
+      text: "Εξερεύνησε τις ακτές και τους γύρω όρμους.",
+      search: "θαλάσσιες εκδρομές Λέρος"
+    },
+    {
+      date: "LOCAL",
+      title: "Τοπικές γεύσεις",
+      text: "Ανακάλυψε την αυθεντική γαστρονομία του νησιού.",
+      search: "τοπική κουζίνα Λέρος"
+    }
+  ]
+};
