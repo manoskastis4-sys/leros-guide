@@ -1,4 +1,71 @@
-Create homepage
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leros Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#123047;background:#f7fbfc}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;background:#fff}
+.logo{font-size:24px;font-weight:bold;color:#087e9e}
+nav a{margin-left:22px;text-decoration:none;color:#123047}
+.hero{min-height:560px;padding:125px 8%;color:#fff;background:linear-gradient(#063b5999,#063b5999),url('https://images.unsplash.com/photo-1530841377377-3ff06c0e6f98?auto=format&fit=crop&w=1800&q=85') center/cover}
+h1{font-size:clamp(44px,7vw,78px);max-width:650px;margin-bottom:20px}
+.hero p{font-size:21px;max-width:560px;margin-bottom:30px}
+button{border:0;border-radius:30px;padding:15px 25px;background:#f0b85b;color:#18384b;font-weight:bold;cursor:pointer}
+.search{margin:-35px auto 55px;max-width:850px;background:#fff;padding:18px;border-radius:18px;box-shadow:0 8px 30px #174b5b22;display:flex;gap:12px}
+input{flex:1;border:1px solid #d6e3e7;border-radius:12px;padding:15px;font-size:16px}
+section{padding:20px 8% 70px}
+h2{text-align:center;font-size:34px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 5px 20px #174b5b12;transition:.2s}
+.card:hover{transform:translateY(-6px)}
+.card span{font-size:38px;display:block;margin-bottom:12px}
+.info{background:#e6f4f5;text-align:center}
+footer{text-align:center;background:#073b59;color:#fff;padding:30px}
+@media(max-width:650px){nav a{display:none}.search{margin:20px 6%;flex-direction:column}.hero{padding:100px 7%}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Leros Guide</div>
+<div><a href="#">Αρχική</a><a href="#explore">Εξερεύνηση</a><a href="#contact">Επικοινωνία</a></div>
+</nav>
+
+<header class="hero">
+<h1>Ανακάλυψε τη Λέρο</h1>
+<p>Παραλίες, γεύσεις, εμπειρίες και αυθεντικές προτάσεις για το νησί.</p>
+<button onclick="document.getElementById('explore').scrollIntoView()">Εξερεύνησε τώρα</button>
+</header>
+
+<div class="search">
+<input id="search" placeholder="Τι ψάχνεις στη Λέρο;">
+<button onclick="alert('Σύντομα θα προστεθεί αναζήτηση!')">Αναζήτηση</button>
+</div>
+
+<section id="explore">
+<h2>Εξερεύνησε ανά κατηγορία</h2>
+<div class="grid">
+<div class="card"><span>🍽️</span><h3>Εστιατόρια</h3></div>
+<div class="card"><span>🏖️</span><h3>Παραλίες</h3></div>
+<div class="card"><span>🏨</span><h3>Διαμονή</h3></div>
+<div class="card"><span>🗺️</span><h3>Αξιοθέατα</h3></div>
+<div class="card"><span>⛵</span><h3>Δραστηριότητες</h3></div>
+<div class="card"><span>🎉</span><h3>Εκδηλώσεις</h3></div>
+</div>
+</section>
+
+<section class="info" id="contact">
+<h2>Η Λέρος σε περιμένει</h2>
+<p>Βρες τα καλύτερα σημεία, επιχειρήσεις και εμπειρίες του νησιού.</p>
+</section>
+
+<footer>© 2026 Leros Guide · Η Λέρος στα καλύτερά της</footer>
+</body>
+</html>
+
 
 
 
