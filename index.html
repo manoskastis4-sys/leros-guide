@@ -2,72 +2,76 @@
 <html lang="el">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Guide Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leros Atlas | Οδηγός Λέρου</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#">LEROS<span>GUIDE</span></a>
+  <a class="logo" href="#">LEROS <span>ATLAS</span></a>
   <div class="menu">
     <a href="#categories">Κατηγορίες</a>
     <a href="#beaches">Παραλίες</a>
-    <a href="#experiences">Εμπειρίες</a>
+    <a href="#hotels">Διαμονή</a>
     <a href="#map">Χάρτης</a>
   </div>
   <button onclick="toggleMenu()">☰</button>
 </nav>
 
 <header class="hero">
-  <div class="hero-content">
-    <small>Ο premium οδηγός της Λέρου</small>
-    <h1>Ανακάλυψε<br>την αυθεντική Λέρο</h1>
-    <p>Βρες παραλίες, επιχειρήσεις, γεύσεις, αξιοθέατα και μοναδικές εμπειρίες.</p>
-    <a class="primary" href="#categories">Ξεκίνα την εξερεύνηση →</a>
+  <div>
+    <small>Ο σύγχρονος οδηγός της Λέρου</small>
+    <h1>Ζήσε τη Λέρο<br>με τον δικό σου τρόπο.</h1>
+    <p>Ανακάλυψε παραλίες, ξενοδοχεία, γεύσεις, αξιοθέατα και αυθεντικές εμπειρίες.</p>
+    <a class="primary" href="#categories">Εξερεύνησε τώρα →</a>
   </div>
 </header>
 
-<section class="search">
-  <input id="search" placeholder="Τι ψάχνεις στη Λέρο;">
-  <button onclick="searchGoogle()">Αναζήτηση</button>
+<section class="search-box">
+  <input id="searchInput" placeholder="Τι ψάχνεις στη Λέρο;">
+  <button onclick="searchSite()">Αναζήτηση</button>
 </section>
 
+<main>
 <section id="categories">
-  <small class="label">Εξερεύνησε το νησί</small>
+  <small class="label">Εξερεύνησε</small>
   <h2>Όλα όσα χρειάζεσαι</h2>
-  <div class="cards">
-    <a class="card" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος" target="_blank">🏨<b>Διαμονή</b><span>Ξενοδοχεία και δωμάτια</span></a>
-    <a class="card" href="https://www.google.com/maps/search/εστιατόρια+Λέρος" target="_blank">🍽️<b>Φαγητό & ποτό</b><span>Ταβέρνες, καφέ και μπαρ</span></a>
-    <a class="card" href="#beaches">🏖️<b>Παραλίες</b><span>Κόλποι και κρυστάλλινα νερά</span></a>
-    <a class="card" href="https://www.google.com/maps/search/αξιοθέατα+Λέρος" target="_blank">🏛️<b>Αξιοθέατα</b><span>Ιστορία και πολιτισμός</span></a>
-    <a class="card" href="https://www.google.com/maps/search/δραστηριότητες+Λέρος" target="_blank">⛵<b>Δραστηριότητες</b><span>Εκδρομές και εμπειρίες</span></a>
-    <a class="card" href="#map">📍<b>Χάρτης</b><span>Βρες κάθε σημείο</span></a>
-  </div>
+  <div id="categoryList" class="cards"></div>
 </section>
 
 <section id="beaches" class="dark">
-  <small class="label">Οι επιλογές μας</small>
+  <small class="label">Θάλασσα και φύση</small>
   <h2>Παραλίες της Λέρου</h2>
-  <div class="places">
-    <a href="https://www.google.com/maps/search/παραλία+Άλιντα+Λέρος" target="_blank">Άλιντα</a>
-    <a href="https://www.google.com/maps/search/παραλία+Παντέλι+Λέρος" target="_blank">Παντέλι</a>
-    <a href="https://www.google.com/maps/search/παραλία+Γούρνα+Λέρος" target="_blank">Γούρνα</a>
-    <a href="https://www.google.com/maps/search/παραλία+Ξηρόκαμπος+Λέρος" target="_blank">Ξηρόκαμπος</a>
-  </div>
+  <div id="beachList" class="cards"></div>
 </section>
 
-<section id="experiences">
-  <h2>Ζήσε τη Λέρο</h2>
-  <p class="intro">Αυθεντικές εμπειρίες, τοπικές γεύσεις και όμορφες διαδρομές.</p>
+<section id="hotels">
+  <small class="label">Μείνε στο νησί</small>
+  <h2>Ξενοδοχεία και διαμονή</h2>
+  <div id="hotelList" class="cards"></div>
+</section>
+
+<section id="attractions" class="dark">
+  <small class="label">Ιστορία και πολιτισμός</small>
+  <h2>Αξιοθέατα</h2>
+  <div id="attractionList" class="cards"></div>
 </section>
 
 <section id="map">
-  <h2>Χάρτης Λέρου</h2>
-  <iframe src="https://www.google.com/maps?q=Leros,Greece&output=embed" loading="lazy"></iframe>
+  <h2>Χάρτης της Λέρου</h2>
+  <iframe src="https://www.google.com/maps?q=Leros,Greece&output=embed"
+    loading="lazy"></iframe>
 </section>
+</main>
 
-<footer>© 2026 Leros Guide · Η Λέρος στα καλύτερά της</footer>
+<footer>
+  <strong>LEROS ATLAS</strong>
+  <p>Ο premium οδηγός της Λέρου</p>
+  <p>© 2026 Leros Atlas</p>
+</footer>
+
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
