@@ -1,38 +1,74 @@
-function googleSearch(text){
-  return "https://www.google.com/search?q="+encodeURIComponent(text+" Λέρος");
+document.addEventListener("DOMContentLoaded", function () {
+  renderCategories();
+  renderBeaches();
+  renderExperiences();
+});
+
+function googleSearch(text) {
+  return "https://www.google.com/search?q=" +
+    encodeURIComponent(text + " Λέρος");
 }
 
-function render(){
-  categoryList.innerHTML=lerosData.categories.map(x=>`
-    <a class="card" target="_blank" href="${googleSearch(x.search)}">
-      <strong>${x.icon}</strong><b>${x.title}</b><span>Δες επιλογές →</span>
-    </a>`).join("");
+function renderCategories() {
+  const container = document.getElementById("categoryCards");
 
-  beachList.innerHTML=lerosData.beaches.map(x=>`
-    <a class="card" target="_blank" href="${googleSearch(x.search)}">
-      <b>🏖️ ${x.name}</b><span>${x.description}</span>
-    </a>`).join("");
+  container.innerHTML = lerosData.categories.map(item => `
+    <a class="card" href="${googleSearch(item[1])}" target="_blank">
+      <strong>${item[0]}</strong>
+      <h3>${item[1]}</h3>
+      <p>${item[2]}</p>
+      <span>Δες επιλογές →</span>
+    </a>
+  `).join("");
+}
 
-  hotelList.innerHTML=lerosData.hotels.map(x=>`
+function renderBeaches() {
+  const container = document.getElementById("beachCards");
+
+  container.innerHTML = lerosData.beaches.map(item => `
     <article class="card">
-      <b>🏨 ${x.name}</b><span>${x.area}</span>
-      <a target="_blank" href="${x.website}">Επίσημη σελίδα →</a>
-      <a target="_blank" href="${googleSearch(x.name)}">Χάρτης →</a>
-    </article>`).join("");
-
-  attractionList.innerHTML=lerosData.attractions.map(x=>`
-    <a class="card" target="_blank" href="${googleSearch(x.search)}">
-      <b>🏛️ ${x.name}</b><span>Περισσότερες πληροφορίες →</span>
-    </a>`).join("");
+      <div class="icon">🏖️</div>
+      <h3>${item[0]}</h3>
+      <p>${item[1]}</p>
+      <a class="button" href="${item[2]}" target="_blank">
+        Άνοιγμα χάρτη
+      </a>
+    </article>
+  `).join("");
 }
 
-function searchSite(){
-  const value=searchInput.value.trim();
-  if(value) window.open(googleSearch(value),"_blank");
+function renderExperiences() {
+  const container = document.getElementById("experienceCards");
+
+  container.innerHTML = lerosData.experiences.map(item => `
+    <article class="card">
+      <div class="icon">${item[0]}</div>
+      <h3>${item[1]}</h3>
+      <p>${item[2]}</p>
+      <a class="button" href="${item[3]}" target="_blank">
+        Περισσότερα
+      </a>
+    </article>
+  `).join("");
 }
 
-function toggleMenu(){
-  document.querySelector(".menu").classList.toggle("open");
+function searchLeros() {
+  const text = document.getElementById("searchInput").value.trim();
+  const category = document.getElementById("category").value;
+
+  if (!text && !category) {
+    alert("Γράψε τι ψάχνεις ή επίλεξε κατηγορία.");
+    return;
+  }
+
+  const searchText = text || category;
+  window.open(googleSearch(searchText), "_blank");
 }
 
-document.addEventListener("DOMContentLoaded",render);
+function toggleMenu() {
+  const menu = document.querySelector(".menu");
+
+  if (menu) {
+    menu.classList.toggle("open");
+  }
+}
