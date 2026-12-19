@@ -4,91 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leros Destination</title>
-<meta name="description" content="Ο premium οδηγός της Λέρου">
-<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Arial;color:#294957;background:#faf8f3}nav{position:absolute;width:100%;padding:22px 7%;display:flex;justify-content:space-between;color:white;background:#0b3a5b99;z-index:2}nav a{color:white;text-decoration:none;margin-left:18px}.hero{min-height:650px;padding:190px 8%;color:white;background:linear-gradient(90deg,#0b3a5bdd,#0b3a5b33),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85') center/cover}h1{font-size:clamp(45px,8vw,85px);margin:20px 0}.hero p{font-size:20px;max-width:550px;line-height:1.6}.btn,button{display:inline-block;padding:13px 22px;border:0;border-radius:25px;background:#d6b477;color:white;text-decoration:none;font-weight:bold;cursor:pointer}section{padding:65px 8%}h2{text-align:center;font-size:35px;margin-bottom:30px}.search{display:flex;gap:10px;max-width:900px;margin:-35px auto 45px;padding:18px;background:white;border-radius:18px;box-shadow:0 10px 30px #0002}.search input{flex:1;padding:14px;border:1px solid #ddd;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{padding:22px;min-height:180px;border-radius:18px;background:white;box-shadow:0 8px 25px #0001}.card img{width:100%;height:150px;object-fit:cover;border-radius:12px}.card h3{margin:12px 0}.card p{color:#718089;line-height:1.5}.soft{background:#e8f0ee}iframe{width:100%;height:350px;border:0;border-radius:18px}footer{text-align:center;padding:30px;background:#0b3a5b;color:white}@media(max-width:650px){nav div{display:none}.hero{padding:150px 7%}.search{margin:20px;flex-direction:column}}
+</style>
 </head>
 <body>
+<nav><b>LEROS DESTINATION</b><div><a href="#categories">Κατηγορίες</a><a href="#beaches">Παραλίες</a><a href="#map">Χάρτης</a></div></nav>
 
-<header class="hero">
-<nav class="nav">
-<a class="logo" href="#">Leros<br><span>Destination</span></a>
+<header class="hero"><h1>Discover Leros</h1><p>Ανακάλυψε παραλίες, επιχειρήσεις, γεύσεις και μοναδικές εμπειρίες.</p><a class="btn" href="#categories">Ξεκίνα τώρα →</a></header>
 
-<div class="links">
-<a href="#categories">Κατηγορίες</a>
-<a href="#local">Local Picks</a>
-<a href="#map">Χάρτης</a>
-<a href="#events">Εκδηλώσεις</a>
-<a href="#contact">Επικοινωνία</a>
-</div>
+<div class="search"><input id="q" placeholder="Τι ψάχνεις στη Λέρο;"><button onclick="go()">Αναζήτηση</button></div>
 
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-</nav>
+<section id="categories"><h2>Όλα όσα χρειάζεσαι</h2><div id="cats" class="grid"></div></section>
+<section id="beaches" class="soft"><h2>Παραλίες της Λέρου</h2><div id="beach" class="grid"></div></section>
+<section id="map"><h2>Χάρτης Λέρου</h2><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik"></iframe></section>
+<footer>© 2026 Leros Destination · Η Λέρος στα καλύτερά της</footer>
 
-<div class="hero-content">
-<p class="eyebrow">Ο σύγχρονος οδηγός της Λέρου</p>
-<h1>Discover<br><em>Leros</em></h1>
-<p>Ανακάλυψε παραλίες, επιχειρήσεις, γεύσεις και μοναδικές εμπειρίες.</p>
-
-<div class="search">
-<input id="searchInput" placeholder="Ψάξε διαμονή, φαγητό, παραλίες...">
-<select id="categorySelect">
-<option value="">Κατηγορία</option>
-<option>Διαμονή</option>
-<option>Φαγητό και Ποτό</option>
-<option>Παραλίες</option>
-<option>Εμπειρίες</option>
-<option>Μετακινήσεις</option>
-</select>
-<button onclick="searchLeros()">Αναζήτηση</button>
-</div>
-</div>
-</header>
-
-<main>
-<section id="categories" class="section">
-<p class="eyebrow">Εξερεύνησε το νησί</p>
-<h2>Όλα όσα χρειάζεσαι στη Λέρο</h2>
-<div id="categoryCards" class="category-grid"></div>
-</section>
-
-<section id="local" class="section light">
-<p class="eyebrow">Leros Local Picks</p>
-<h2>Οι επιλογές μας</h2>
-<div id="localCards" class="cards"></div>
-</section>
-
-<section id="beaches" class="section">
-<p class="eyebrow">Θάλασσα και φύση</p>
-<h2>Παραλίες που αξίζει να γνωρίσεις</h2>
-<div id="beachCards" class="cards"></div>
-</section>
-
-<section id="map" class="section light">
-<h2>Explore Leros Map</h2>
-<p>Βρες σημεία ενδιαφέροντος, παραλίες και επιχειρήσεις.</p>
-<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik"></iframe>
-<a class="outline" target="_blank" href="https://www.openstreetmap.org/?mlat=37.155&mlon=26.85#map=12/37.155/26.85">Άνοιξε τον χάρτη →</a>
-</section>
-
-<section id="events" class="section">
-<p class="eyebrow">Εκδηλώσεις</p>
-<h2>Τι συμβαίνει στη Λέρο</h2>
-<div id="eventCards" class="cards"></div>
-</section>
-
-<section id="contact" class="business">
-<h2>Έχεις επιχείρηση στη Λέρο;</h2>
-<p>Πρόβαλέ την στον σύγχρονο οδηγό του νησιού.</p>
-<a class="button" href="mailto:manoskastis1@gmail.com">Καταχώρισε την επιχείρησή σου</a>
-</section>
-</main>
-
-<footer>
-<strong>LEROS DESTINATION</strong>
-<p>Η Λέρος στα καλύτερά της.</p>
-</footer>
-
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script>
+const cats=[["🏨","Διαμονή","ξενοδοχεία Λέρος"],["🍽️","Φαγητό & Ποτό","εστιατόρια Λέρος"],["🏖️","Παραλίες","παραλίες Λέρος"],["🏛️","Αξιοθέατα","αξιοθέατα Λέρος"],["⛵","Εμπειρίες","δραστηριότητες Λέρος"],["🚗","Μετακινήσεις","ενοικιάσεις αυτοκινήτων Λέρος"]];
+const beaches=["Άλιντα","Παντέλι","Γούρνα","Ξηρόκαμπος","Δύο Λισκάρια","Αγία Κιουρά"];
+cats.forEach(x=>catsEl=x);
+document.getElementById("cats").innerHTML=cats.map(x=>`<a class="card" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(x[2])}"><h3>${x[0]} ${x[1]}</h3><p>Βρες επιλογές στη Λέρο →</p></a>`).join("");
+document.getElementById("beach").innerHTML=beaches.map(x=>`<a class="card" target="_blank" href="https://www.google.com/maps/search/${encodeURIComponent(x+" Λέρος")}"><h3>🏖️ ${x}</h3><p>Άνοιγμα στον χάρτη →</p></a>`).join("");
+function go(){let x=document.getElementById("q").value.trim();if(x)open("https://www.google.com/search?q="+encodeURIComponent(x+" Λέρος"),"_blank")}
+</script>
 </body>
 </html>
