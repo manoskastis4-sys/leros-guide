@@ -1,106 +1,52 @@
 <!doctype html>
 <html lang="el">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Paradise Atlas</title>
+<title>Leros Atlas | Ο πλήρης οδηγός της Λέρου</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="hero">
 <nav>
-<a class="logo" href="#">LEROS <span>PARADISE</span></a>
+<a class="logo" href="#">LEROS <span>ATLAS</span></a>
 <div class="menu">
-<a href="#hotel">Το ξενοδοχείο</a>
-<a href="#rooms">Δωμάτια</a>
-<a href="#services">Παροχές</a>
-<a href="#leros">Η Λέρος</a>
-<a href="#contact">Επικοινωνία</a>
+<a href="#explore">Εξερεύνηση</a>
+<a href="#beaches">Παραλίες</a>
+<a href="#experiences">Εμπειρίες</a>
+<a href="#map">Χάρτης</a>
+<a href="#business">Επιχειρήσεις</a>
 </div>
 <button onclick="toggleMenu()">☰</button>
 </nav>
 
+<header class="hero">
 <div class="hero-content">
-<small>Crithonis Paradise Hotel · Leros</small>
-<h1>Η δική σου<br>αξέχαστη απόδραση.</h1>
-<p>Θέα στο Αιγαίο, κήποι, πισίνα, άνεση και αυθεντική φιλοξενία στη Λέρο.</p>
-<a class="button" href="#contact">Κάνε αίτημα κράτησης</a>
+<small>Ο αυθεντικός ψηφιακός οδηγός της Λέρου</small>
+<h1>Ανακάλυψε τη Λέρο.</h1>
+<p>Παραλίες, διαμονή, γεύσεις, ιστορία και εμπειρίες για ταξιδιώτες και κατοίκους.</p>
+<a class="button" href="#explore">Ξεκίνα την εξερεύνηση</a>
 </div>
 </header>
 
-<section id="hotel" class="intro">
-<small>Μια ξεχωριστή εμπειρία</small>
-<h2>Ένας παράδεισος στο νησί της Λέρου</h2>
-<p>
-Το Crithonis Paradise Hotel συνδυάζει ειδυλλιακή τοποθεσία, άνετα δωμάτια,
-όμορφους κήπους και υπηρεσίες για ξεκούραστες διακοπές όλο τον χρόνο.
-</p>
+<section class="search-area">
+<input id="searchInput" placeholder="Τι ψάχνεις στη Λέρο;">
+<select id="category">
+<option value="">Όλες οι κατηγορίες</option>
+<option>Παραλίες</option>
+<option>Ξενοδοχεία</option>
+<option>Εστιατόρια</option>
+<option>Αξιοθέατα</option>
+<option>Δραστηριότητες</option>
+</select>
+<button onclick="searchLeros()">Αναζήτηση</button>
 </section>
 
-<section id="rooms" class="cards-section">
-<h2>Διαμονή με θέα</h2>
-<div class="cards">
-<article class="card">
-<img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/packages.jpg">
-<h3>Δωμάτια & σουίτες</h3>
-<p>Άνετοι χώροι με επιλογή θέας στη θάλασσα, στους κήπους ή στο βουνό.</p>
-<a href="#contact">Περισσότερα →</a>
-</article>
-
-<article class="card">
-<img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/POOL-10.jpg">
-<h3>Πισίνα & χαλάρωση</h3>
-<p>Απόλαυσε ήρεμες στιγμές σε ένα περιβάλλον σχεδιασμένο για ξεκούραση.</p>
-<a href="#services">Δες τις παροχές →</a>
-</article>
-
-<article class="card">
-<img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2017/03/GeorgeBouzakis1-610.jpg">
-<h3>Ειδικές προσφορές</h3>
-<p>Ανακάλυψε πακέτα διαμονής και εμπειρίες για κάθε εποχή.</p>
-<a href="#offers">Δες τα πακέτα →</a>
-</article>
-</div>
-</section>
-
-<section id="services" class="soft">
+<main>
+<section id="explore">
+<small class="label">Εξερεύνησε</small>
 <h2>Όλα όσα χρειάζεσαι</h2>
-<div class="features">
-<div>✦ Spa & ευεξία</div>
-<div>✦ Πισίνα</div>
-<div>✦ Δωρεάν Wi-Fi</div>
-<div>✦ Rent a Car</div>
-<div>✦ Transfer</div>
-<div>✦ Εκδρομές & καταδύσεις</div>
-</div>
+<div id="categoryCards" class="grid"></div>
 </section>
 
-<section id="leros" class="destination">
-<div>
-<small>Ανακάλυψε το νησί</small>
-<h2>Η Λέρος σε περιμένει</h2>
-<p>Παραλίες, θαλάσσιες εκδρομές, καταδύσεις, μουσεία, κάστρα και αυθεντικές γεύσεις.</p>
-<a class="button" target="_blank" href="https://www.google.com/maps/search/Leros+Greece">Άνοιξε τον χάρτη</a>
-</div>
-</section>
-
-<section id="contact" class="contact">
-<h2>Κάνε το αίτημά σου</h2>
-<form onsubmit="sendRequest(event)">
-<input id="name" placeholder="Ονοματεπώνυμο" required>
-<input id="email" type="email" placeholder="Email" required>
-<textarea id="message" placeholder="Πώς μπορούμε να βοηθήσουμε;" required></textarea>
-<button class="button">Αποστολή αιτήματος</button>
-</form>
-</section>
-
-<footer>
-<strong>LEROS PARADISE ATLAS</strong>
-<p>Crithonis Paradise Hotel · Leros</p>
-<p>© 2026</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+<section id="beaches" class="soft">
