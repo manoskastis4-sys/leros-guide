@@ -1,42 +1,106 @@
 <!doctype html>
 <html lang="el">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Destination</title>
+<title>Leros Destination Premium</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
-*{box-sizing:border-box;margin:0}body{font-family:DM Sans;color:#294957;background:#faf8f3}nav{position:absolute;z-index:2;width:100%;padding:22px 7%;display:flex;justify-content:space-between;color:white;background:#0b3a5b88}nav a{color:white;text-decoration:none;margin-left:18px}.hero{min-height:680px;padding:190px 8%;color:white;background:linear-gradient(90deg,#0b3a5bdd,#0b3a5b44),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85') center/cover}small{color:#e5c98d;letter-spacing:3px;text-transform:uppercase}.hero h1{font:700 clamp(48px,8vw,90px)/1.05 'Playfair Display';margin:20px 0}.hero p{max-width:560px;font-size:19px;line-height:1.7}.btn,button{display:inline-block;margin-top:20px;padding:14px 23px;border:0;border-radius:30px;background:#c9a66b;color:white;text-decoration:none;font-weight:bold;cursor:pointer}section{padding:65px 8%}h2{text-align:center;font:700 38px 'Playfair Display';margin-bottom:30px}.search{display:flex;gap:10px;max-width:900px;margin:-35px auto 45px;padding:18px;background:white;border-radius:20px;box-shadow:0 10px 30px #0002}.search input{flex:1;padding:14px;border:1px solid #ddd;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{padding:22px;min-height:180px;border-radius:20px;background:white;box-shadow:0 8px 25px #29495718}.card img{width:100%;height:170px;object-fit:cover;border-radius:14px}.card h3{margin:12px 0}.card p{color:#718089;line-height:1.5}.soft{background:#e9f1ef}.faq details{margin:12px auto;padding:18px;max-width:800px;background:white;border-radius:12px}.faq summary{cursor:pointer;font-weight:bold}iframe{width:100%;height:360px;border:0;border-radius:20px}footer{text-align:center;padding:32px;background:#0b3a5b;color:white}@media(max-width:650px){nav div{display:none}.hero{padding:150px 7%}.search{margin:20px;flex-direction:column}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:DM Sans;color:#294957;background:#faf8f3;line-height:1.6}
+nav{position:absolute;z-index:5;width:100%;padding:22px 7%;display:flex;justify-content:space-between;color:white;background:#0b3a5b88;backdrop-filter:blur(12px)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}.hero{min-height:690px;padding:190px 8%;color:white;background:linear-gradient(90deg,#0b3a5bdd,#0b3a5b33),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font:700 clamp(48px,8vw,90px)/1.05 'Playfair Display';margin:20px 0}.hero p{max-width:570px;font-size:19px}.eyebrow{color:#e5c98d;letter-spacing:3px;text-transform:uppercase;font-size:11px}
+.btn,button{display:inline-block;margin-top:20px;padding:13px 22px;border:0;border-radius:30px;background:#c9a66b;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:70px 8%}h2{text-align:center;font:700 38px 'Playfair Display';margin-bottom:30px}.intro{text-align:center;color:#718089;margin:-15px auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{overflow:hidden;background:white;border-radius:20px;box-shadow:0 8px 25px #29495718;transition:.3s}.card:hover{transform:translateY(-6px)}.card img{width:100%;height:180px;object-fit:cover}.card div{padding:20px}.card p{color:#718089}.soft{background:#eaf1ef}.dark{background:#0b3a5b;color:white}.dark h2{color:white}
+.search{display:flex;gap:10px;max-width:900px;margin:-35px auto 45px;padding:18px;background:white;border-radius:20px;box-shadow:0 10px 30px #0002}.search input,.search select{flex:1;padding:14px;border:1px solid #ddd;border-radius:10px;font:inherit}
+iframe{width:100%;height:360px;border:0;border-radius:20px}footer{text-align:center;padding:35px;background:#082b43;color:white}
+@media(max-width:650px){nav a{display:none}.hero{padding:155px 7%}.search{margin:20px;flex-direction:column}.search button{padding:14px}}
 </style>
 </head>
 <body>
 
-<nav><b>LEROS DESTINATION</b><div><a href="#explore">Εξερεύνηση</a><a href="#trip">Ταξίδι</a><a href="#map">Χάρτης</a></div></nav>
+<nav>
+<strong>LEROS DESTINATION</strong>
+<div><a href="#explore">Εξερεύνηση</a><a href="#stay">Διαμονή</a><a href="#gallery">Gallery</a><a href="#map">Χάρτης</a></div>
+</nav>
 
-<header class="hero"><small>Ο premium οδηγός της Λέρου</small><h1>Ανακάλυψε<br>την αυθεντική Λέρο</h1><p>Παραλίες, επιχειρήσεις, γεύσεις, ιστορία και εμπειρίες για κάθε επισκέπτη.</p><a class="btn" href="#explore">Ξεκίνα τώρα →</a></header>
+<header class="hero">
+<span class="eyebrow">Ο premium οδηγός της Λέρου</span>
+<h1>Ανακάλυψε<br>την αυθεντική Λέρο</h1>
+<p>Παραλίες, γεύσεις, διαμονή, ιστορία και εμπειρίες για ταξιδιώτες και κατοίκους.</p>
+<a class="btn" href="#explore">Ξεκίνα την εξερεύνηση →</a>
+</header>
 
-<div class="search"><input id="q" placeholder="Τι ψάχνεις στη Λέρο;"><button onclick="searchLeros()">Αναζήτηση</button></div>
+<div class="search">
+<input id="search" placeholder="Τι ψάχνεις στη Λέρο;">
+<select id="type"><option value="">Όλες οι κατηγορίες</option><option>ξενοδοχεία</option><option>εστιατόρια</option><option>παραλίες</option><option>δραστηριότητες</option></select>
+<button onclick="findLeros()">Αναζήτηση</button>
+</div>
 
-<section id="explore"><h2>Εξερεύνησε τη Λέρο</h2><div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"><h3>🏖️ Παραλίες</h3><p>Άλιντα, Παντέλι, Γούρνα και Ξηρόκαμπος.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/παραλίες+Λέρος">Χάρτης</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"><h3>🏨 Διαμονή</h3><p>Ξενοδοχεία, δωμάτια και καταλύματα.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Αναζήτηση</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"><h3>🍽️ Γεύσεις</h3><p>Ταβέρνες, εστιατόρια, καφέ και μπαρ.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/εστιατόρια+Λέρος">Βρες επιλογές</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80"><h3>🏛️ Αξιοθέατα</h3><p>Κάστρο, Λακκί, μουσεία και ιστορία.</p><a class="btn" target="_blank" href="https://www.google.com/search?q=αξιοθέατα+Λέρος">Εξερεύνηση</a></div>
-</div></section>
+<section id="explore">
+<h2>Όλα όσα χρειάζεσαι</h2>
+<p class="intro">Πάτησε σε κάθε επιλογή για περισσότερες πληροφορίες.</p>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"><div><h3>🏨 Διαμονή</h3><p>Ξενοδοχεία και καταλύματα.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Εξερεύνηση</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"><div><h3>🍽️ Φαγητό</h3><p>Ταβέρνες, εστιατόρια και καφέ.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/εστιατόρια+Λέρος">Βρες επιλογές</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"><div><h3>🏖️ Παραλίες</h3><p>Άλιντα, Παντέλι, Γούρνα και Ξηρόκαμπος.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/παραλίες+Λέρος">Άνοιγμα χάρτη</a></div></article>
+</div>
+</section>
+<section id="stay" class="soft">
+<h2>Διαμονή στη Λέρο</h2>
+<p class="intro">Άνεση, φιλοξενία και θέα στο Αιγαίο.</p>
+<div class="grid">
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/POOL-10.jpg"><div><h3>Crithonis Paradise Hotel</h3><p>Πισίνα, κήποι και ξενοδοχειακές υπηρεσίες.</p><a class="btn" target="_blank" href="https://www.crithonisparadisehotel.com/">Επίσημη σελίδα</a></div></article>
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/packages.jpg"><div><h3>Δωμάτια και σουίτες</h3><p>Επιλογές διαμονής για κάθε επισκέπτη.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/ξενοδοχεία+Λέρος">Χάρτης</a></div></article>
+</div>
+</section>
 
-<section id="trip" class="soft"><h2>Οργάνωσε το ταξίδι σου</h2><div class="grid">
-<div class="card"><h3>☀️ Μία ημέρα</h3><p>Άλιντα, Αγία Μαρίνα, Παντέλι και ηλιοβασίλεμα.</p></div>
-<div class="card"><h3>🌊 Τρεις ημέρες</h3><p>Παραλίες, Κάστρο, Λακκί και θαλάσσια εκδρομή.</p></div>
-<div class="card"><h3>✨ Επτά ημέρες</h3><p>Χαλάρωση, γεύσεις, μουσεία και εξερεύνηση.</p></div>
-</div></section>
+<section id="gallery">
+<h2>Η Λέρος σε εικόνες</h2>
+<div class="grid">
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/amazing-crystal-waters.jpg"><div><h3>Κρυστάλλινα νερά</h3></div></article>
+<article class="card"><img src="https://www.crithonisparadisehotel.com/wp-content/uploads/2018/02/kiones_leros-535x300.jpg"><div><h3>Τοπία και ιστορία</h3></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80"><div><h3>Αξιοθέατα</h3></div></article>
+</div>
+</section>
 
-<section id="map"><h2>Χάρτης Λέρου</h2><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik"></iframe></section>
+<section class="dark">
+<h2>Τι μπορείς να κάνεις</h2>
+<div class="grid">
+<div class="card"><div><h3>🏰 Κάστρο Παναγίας</h3><p>Ιστορία και πανοραμική θέα.</p><a class="btn" target="_blank" href="https://www.google.com/maps/search/Κάστρο+Παναγίας+Λέρος">Οδηγίες</a></div></div>
+<div class="card"><div><h3>⛵ Θαλάσσιες εκδρομές</h3><p>Εξερεύνησε τις ακτές του νησιού.</p><a class="btn" target="_blank" href="https://www.google.com/search?q=εκδρομές+Λέρος">Περισσότερα</a></div></div>
+<div class="card"><div><h3>🤿 Καταδύσεις</h3><p>Γνώρισε τον βυθό του Αιγαίου.</p><a class="btn" target="_blank" href="https://www.google.com/search?q=καταδύσεις+Λέρος">Αναζήτηση</a></div></div>
+</div>
+</section>
 
-<section class="faq"><h2>Χρήσιμες πληροφορίες</h2><details><summary>Πώς βρίσκω επιχείρηση;</summary><p>Χρησιμοποίησε την αναζήτηση ή πάτησε μια κατηγορία.</p></details><details><summary>Πώς προσθέτω επιχείρηση;</summary><p>Στείλε email στο manoskastis1@gmail.com.</p></details></section>
+<section id="map">
+<h2>Χάρτης της Λέρου</h2>
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik" loading="lazy"></iframe>
+</section>
 
-<footer>© 2026 Leros Destination · Η Λέρος στα καλύτερά της</footer>
+<section>
+<h2>Έχεις επιχείρηση;</h2>
+<p class="intro">Πρόβαλέ την στο Leros Destination.</p>
+<div style="text-align:center"><a class="btn" href="mailto:manoskastis1@gmail.com">Καταχώριση επιχείρησης</a></div>
+</section>
+
+<footer>
+<strong>LEROS DESTINATION</strong>
+<p>Η Λέρος στα καλύτερά της · © 2026</p>
+</footer>
+
 <script>
-function searchLeros(){let q=document.getElementById('q').value.trim();if(q)open('https://www.google.com/search?q='+encodeURIComponent(q+' Λέρος'),'_blank')}
+function findLeros(){
+  const text=document.getElementById("search").value.trim();
+  const type=document.getElementById("type").value;
+  const query=text||type;
+  if(!query){alert("Γράψε τι ψάχνεις ή επίλεξε κατηγορία.");return;}
+  window.open(
+    "https://www.google.com/search?q="+encodeURIComponent(query+" Λέρος"),
+    "_blank"
+  );
+}
 </script>
 </body>
 </html>
