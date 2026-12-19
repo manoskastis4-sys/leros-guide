@@ -74,4 +74,4 @@ lerosData.photos = [
     credit: "Φωτογραφία: Wikimedia Commons",
     source: "https://commons.wikimedia.org/wiki/Category:History_of_Leros"
   }
-];
+};
