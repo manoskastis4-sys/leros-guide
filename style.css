@@ -1,120 +1,121 @@
-const lerosData = {
-  categories: [
-    {
-      icon: "🏨",
-      title: "Διαμονή",
-      text: "Ξενοδοχεία, δωμάτια και καταλύματα.",
-      search: "ξενοδοχεία Λέρος",
-      image: "https://www.crithonisparadisehotel.com/wp-content/uploads/2018/03/POOL-10.jpg"
-    },
-    {
-      icon: "🍽️",
-      title: "Φαγητό και Ποτό",
-      text: "Ταβέρνες, εστιατόρια, καφέ και μπαρ.",
-      search: "εστιατόρια Λέρος",
-      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
-    },
-    {
-      icon: "🏖️",
-      title: "Παραλίες",
-      text: "Κόλποι, καθαρά νερά και καλοκαιρινές στιγμές.",
-      search: "παραλίες Λέρος",
-      image: "https://www.crithonisparadisehotel.com/wp-content/uploads/2014/05/amazing-crystal-waters.jpg"
-    },
-    {
-      icon: "⛵",
-      title: "Εμπειρίες",
-      text: "Εκδρομές, καταδύσεις και δραστηριότητες.",
-      search: "δραστηριότητες Λέρος",
-      image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85"
-    },
-    {
-      icon: "🚗",
-      title: "Μετακινήσεις",
-      text: "Ταξί, ενοικιάσεις αυτοκινήτων και μηχανών.",
-      search: "ενοικιάσεις αυτοκινήτων Λέρος",
-      image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=85"
-    }
-  ],
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  local: [
-    {
-      title: "Καταστήματα",
-      text: "Τοπικά προϊόντα, δώρα και αγορές.",
-      search: "καταστήματα Λέρος",
-      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
-    },
-    {
-      title: "Χρήσιμες υπηρεσίες",
-      text: "Φαρμακεία, γιατροί, ΑΤΜ και πρατήρια.",
-      search: "χρήσιμες υπηρεσίες Λέρος",
-      image: "https://images.unsplash.com/photo-1580281658223-9b93f18ae9ae?auto=format&fit=crop&w=900&q=85"
-    },
-    {
-      title: "Ευεξία",
-      text: "Spa, γυμναστήρια και στιγμές χαλάρωσης.",
-      search: "spa ευεξία Λέρος",
-      image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
-    },
-    {
-      title: "Αξιοθέατα",
-      text: "Ιστορία, μουσεία και πολιτισμός.",
-      search: "αξιοθέατα Λέρος",
-      image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85"
-    }
-  ],
+<title>Leros Destination</title>
 
-  beaches: [
-    {
-      name: "Άλιντα",
-      text: "Όμορφη παραλία με καθαρά νερά.",
-      search: "παραλία Άλιντα Λέρος"
-    },
-    {
-      name: "Παντέλι",
-      text: "Γραφικός κόλπος με εστιατόρια και ψαροταβέρνες.",
-      search: "παραλία Παντέλι Λέρος"
-    },
-    {
-      name: "Γούρνα",
-      text: "Ήρεμη παραλία για χαλάρωση και ηλιοβασίλεμα.",
-      search: "παραλία Γούρνα Λέρος"
-    },
-    {
-      name: "Ξηρόκαμπος",
-      text: "Νότια ακτή με φυσική ομορφιά.",
-      search: "παραλία Ξηρόκαμπος Λέρος"
-    },
-    {
-      name: "Δύο Λισκάρια",
-      text: "Μικρός προστατευμένος όρμος.",
-      search: "Δύο Λισκάρια Λέρος"
-    },
-    {
-      name: "Αγία Κιουρά",
-      text: "Ήσυχο σημείο με αυθεντικό τοπίο.",
-      search: "Αγία Κιουρά Λέρος"
-    }
-  ],
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-  events: [
-    {
-      date: "ΙΟΥΛ",
-      title: "Πολιτιστικές εκδηλώσεις",
-      text: "Μουσική, χορός και τοπικές δράσεις.",
-      search: "εκδηλώσεις Λέρος"
-    },
-    {
-      date: "SUMMER",
-      title: "Θαλάσσιες εκδρομές",
-      text: "Εξερεύνησε τις ακτές και τους γύρω όρμους.",
-      search: "θαλάσσιες εκδρομές Λέρος"
-    },
-    {
-      date: "LOCAL",
-      title: "Τοπικές γεύσεις",
-      text: "Ανακάλυψε την αυθεντική γαστρονομία του νησιού.",
-      search: "τοπική κουζίνα Λέρος"
-    }
-  ]
-};
+body{
+  font-family:Arial,sans-serif;
+  background:#fbf8f1;
+  color:#173f52;
+}
+
+.guide-section{
+  padding:80px 7%;
+  background:#f4f0e8;
+}
+
+.guide-section h2{
+  margin:12px 0 38px;
+  color:#0b3a5b;
+  text-align:center;
+}
+
+.guide-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.guide-grid article{
+  padding:26px;
+  border:1px solid #fff;
+  border-radius:22px;
+  background:rgba(255,255,255,.85);
+  box-shadow:0 10px 28px rgba(11,58,91,.09);
+  transition:.3s;
+}
+
+.guide-grid article:hover{
+  transform:translateY(-6px);
+}
+
+.guide-grid span{
+  display:block;
+  font-size:35px;
+}
+
+.guide-grid h3{
+  margin:14px 0 8px;
+  color:#0b3a5b;
+}
+
+.guide-grid p{
+  color:#71838a;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.guide-grid a{
+  display:inline-block;
+  margin-top:16px;
+  color:#a27a43;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.guide-grid a:hover{
+  color:#0b3a5b;
+}
+</style>
+</head>
+
+<body>
+
+<section class="guide-section">
+  <p>Χρήσιμος οδηγός</p>
+  <h2>Γνώρισε τη Λέρο καλύτερα</h2>
+
+  <div class="guide-grid">
+    <article>
+      <span>🌿</span>
+      <h3>Φύση και παραλίες</h3>
+      <p>Ανακάλυψε όμορφους όρμους, καθαρά νερά και μοναδικά τοπία.</p>
+      <a href="https://www.google.com/search?q=παραλίες+Λέρος" target="_blank">
+        Περισσότερα →
+      </a>
+    </article>
+
+    <article>
+      <span>🏰</span>
+      <h3>Κάστρο Παναγίας</h3>
+      <p>Ιστορία και υπέροχη θέα στον Πλάτανο και την Αγία Μαρίνα.</p>
+      <a href="https://www.google.com/maps/search/Κάστρο+Παναγίας+Λέρος" target="_blank">
+        Άνοιγμα χάρτη →
+      </a>
+    </article>
+
+    <article>
+      <span>⚓</span>
+      <h3>Λακκί</h3>
+      <p>Γνώρισε το φυσικό λιμάνι και τη μοναδική αρχιτεκτονική του.</p>
+      <a href="https://www.google.com/maps/search/Λακκί+Λέρος" target="_blank">
+        Οδηγίες →
+      </a>
+    </article>
+  </div>
+</section>
+
+</body>
+</html>
