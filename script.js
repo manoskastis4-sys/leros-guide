@@ -72,3 +72,26 @@ function toggleMenu() {
     menu.classList.toggle("open");
   }
 }
+function renderPhotoGallery() {
+  const gallery = document.getElementById("photoGallery");
+
+  if (!gallery || !lerosData.photos) return;
+
+  gallery.innerHTML = lerosData.photos.map(photo => `
+    <article class="photo-card">
+      <img src="${photo.image}" alt="${photo.title}" loading="lazy">
+      <div>
+        <span>${photo.category}</span>
+        <h3>${photo.title}</h3>
+        <small>
+          ${photo.credit} ·
+          <a href="${photo.source}" target="_blank" rel="noopener">
+            Πηγή
+          </a>
+        </small>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", renderPhotoGallery);
