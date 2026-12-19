@@ -35,3 +35,51 @@
     margin:0;
   }
 }
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+
+.photo-card{
+  overflow:hidden;
+  background:#fff;
+  border-radius:22px;
+  box-shadow:0 12px 35px rgba(48,75,86,.12);
+  transition:.3s;
+}
+
+.photo-card:hover{
+  transform:translateY(-7px);
+}
+
+.photo-card img{
+  width:100%;
+  height:230px;
+  display:block;
+  object-fit:cover;
+}
+
+.photo-card div{
+  padding:18px;
+}
+
+.photo-card span{
+  color:#b18b55;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.photo-card h3{
+  margin:7px 0;
+}
+
+.photo-card small{
+  color:#7b8b8f;
+  font-size:11px;
+}
+
+.photo-card a{
+  color:#9b743f;
+}
