@@ -3,91 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Atlas Premium</title>
+<title>Leros Destination</title>
+<meta name="description" content="Ο premium οδηγός της Λέρου">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="hero">
-<nav>
-<a class="logo" href="#">LEROS <span>ATLAS</span></a>
-<div class="nav-links">
-<a href="#discover">Εξερεύνηση</a>
-<a href="#beaches">Παραλίες</a>
-<a href="#hotels">Διαμονή</a>
-<a href="#gallery">Gallery</a>
+<nav class="nav">
+<a class="logo" href="#">Leros<br><span>Destination</span></a>
+
+<div class="links">
+<a href="#categories">Κατηγορίες</a>
+<a href="#local">Local Picks</a>
 <a href="#map">Χάρτης</a>
+<a href="#events">Εκδηλώσεις</a>
+<a href="#contact">Επικοινωνία</a>
 </div>
-<button class="menu-button" onclick="toggleMenu()">☰</button>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
 </nav>
 
 <div class="hero-content">
-<small>Ο premium οδηγός της Λέρου</small>
-<h1>Η Λέρος,<br><em>με άλλη ματιά.</em></h1>
-<p>Παραλίες, ξενοδοχεία, γεύσεις, ιστορία και μοναδικές εμπειρίες.</p>
-<a class="button" href="#discover">Ξεκίνα την εξερεύνηση</a>
+<p class="eyebrow">Ο σύγχρονος οδηγός της Λέρου</p>
+<h1>Discover<br><em>Leros</em></h1>
+<p>Ανακάλυψε παραλίες, επιχειρήσεις, γεύσεις και μοναδικές εμπειρίες.</p>
+
+<div class="search">
+<input id="searchInput" placeholder="Ψάξε διαμονή, φαγητό, παραλίες...">
+<select id="categorySelect">
+<option value="">Κατηγορία</option>
+<option>Διαμονή</option>
+<option>Φαγητό και Ποτό</option>
+<option>Παραλίες</option>
+<option>Εμπειρίες</option>
+<option>Μετακινήσεις</option>
+</select>
+<button onclick="searchLeros()">Αναζήτηση</button>
+</div>
 </div>
 </header>
 
-<section class="search-box">
-<input id="searchInput" placeholder="Τι ψάχνεις στη Λέρο;">
-<select id="categorySelect">
-<option value="">Όλες οι κατηγορίες</option>
-<option>Παραλίες</option>
-<option>Ξενοδοχεία</option>
-<option>Εστιατόρια</option>
-<option>Αξιοθέατα</option>
-<option>Δραστηριότητες</option>
-</select>
-<button onclick="searchLeros()">Αναζήτηση</button>
-</section>
-
 <main>
-<section id="discover">
-<span class="label">Εξερεύνησε</span>
-<h2>Όλα όσα χρειάζεσαι</h2>
-<div id="categoryCards" class="cards"></div>
+<section id="categories" class="section">
+<p class="eyebrow">Εξερεύνησε το νησί</p>
+<h2>Όλα όσα χρειάζεσαι στη Λέρο</h2>
+<div id="categoryCards" class="category-grid"></div>
 </section>
 
-<section id="beaches" class="soft">
-<span class="label">Θάλασσα και φύση</span>
-<h2>Παραλίες της Λέρου</h2>
+<section id="local" class="section light">
+<p class="eyebrow">Leros Local Picks</p>
+<h2>Οι επιλογές μας</h2>
+<div id="localCards" class="cards"></div>
+</section>
+
+<section id="beaches" class="section">
+<p class="eyebrow">Θάλασσα και φύση</p>
+<h2>Παραλίες που αξίζει να γνωρίσεις</h2>
 <div id="beachCards" class="cards"></div>
 </section>
 
-<section id="hotels">
-<span class="label">Φιλοξενία</span>
-<h2>Διαμονή στο νησί</h2>
-<div id="hotelCards" class="cards"></div>
+<section id="map" class="section light">
+<h2>Explore Leros Map</h2>
+<p>Βρες σημεία ενδιαφέροντος, παραλίες και επιχειρήσεις.</p>
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=26.7%2C37.1%2C26.95%2C37.2&layer=mapnik"></iframe>
+<a class="outline" target="_blank" href="https://www.openstreetmap.org/?mlat=37.155&mlon=26.85#map=12/37.155/26.85">Άνοιξε τον χάρτη →</a>
 </section>
 
-<section id="experiences" class="dark">
-<span class="label">Ιστορία και εμπειρίες</span>
-<h2>Ανακάλυψε περισσότερα</h2>
-<div id="experienceCards" class="cards"></div>
+<section id="events" class="section">
+<p class="eyebrow">Εκδηλώσεις</p>
+<h2>Τι συμβαίνει στη Λέρο</h2>
+<div id="eventCards" class="cards"></div>
 </section>
 
-<section id="gallery">
-<span class="label">Φωτογραφίες</span>
-<h2>Η Λέρος σε εικόνες</h2>
-<div id="galleryGrid" class="gallery"></div>
-</section>
-
-<section id="map" class="soft">
-<h2>Χάρτης της Λέρου</h2>
-<iframe src="https://www.google.com/maps?q=Leros,Greece&output=embed" loading="lazy"></iframe>
-</section>
-
-<section class="contact">
+<section id="contact" class="business">
 <h2>Έχεις επιχείρηση στη Λέρο;</h2>
-<p>Πρόβαλέ την στο Leros Atlas.</p>
-<a class="button" href="mailto:manoskastis1@gmail.com">Καταχώριση επιχείρησης</a>
+<p>Πρόβαλέ την στον σύγχρονο οδηγό του νησιού.</p>
+<a class="button" href="mailto:manoskastis1@gmail.com">Καταχώρισε την επιχείρησή σου</a>
 </section>
 </main>
 
 <footer>
-<strong>LEROS ATLAS</strong>
-<p>Ο premium οδηγός της Λέρου</p>
+<strong>LEROS DESTINATION</strong>
+<p>Η Λέρος στα καλύτερά της.</p>
 </footer>
 
 <script src="data.js"></script>
