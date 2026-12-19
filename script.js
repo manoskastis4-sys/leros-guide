@@ -1,158 +1,124 @@
-document.addEventListener("DOMContentLoaded", function () {
-  renderCategories();
-  renderBeaches();
-  renderHotels();
-  renderExperiences();
-  renderGallery();
-});
+const $=id=>document.getElementById(id);
+const search=t=>"https://www.google.com/search?q="+encodeURIComponent(t+" Λέρος");
+const maps=t=>"https://www.google.com/maps/search/"+encodeURIComponent(t+" Λέρος");
 
-function googleSearch(text) {
-  return "https://www.google.com/search?q=" +
-    encodeURIComponent(text + " Λέρος");
-}
+function render(){
+  $("categoryCards").innerHTML=lerosData.categories.map(x=>`
+    <a class="card" href="${search(x[1])}" target="_blank" rel="noopener">
+      <strong>${x[0]}</strong><h3>${x[1]}</h3>
+      <p>${x[2]}</p><span>Εξερεύνηση →</span>
+    </a>`).join("");
 
-function mapsSearch(text) {
-  return "https://www.google.com/maps/search/" +
-    encodeURIComponent(text + " Λέρος");
-}
-
-function renderCategories() {
-  const container = document.getElementById("categoryCards");
-
-  container.innerHTML = lerosData.categories.map(category => `
-    <a class="card category-card"
-       href="${googleSearch(category[1])}"
-       target="_blank"
-       rel="noopener">
-      <strong>${category[0]}</strong>
-      <h3>${category[1]}</h3>
-      <p>${category[2]}</p>
-      <span>Εξερεύνηση →</span>
-    </a>
-  `).join("");
-}
-
-function renderBeaches() {
-  const container = document.getElementById("beachCards");
-
-  container.innerHTML = lerosData.beaches.map(beach => `
+  $("beachCards").innerHTML=lerosData.beaches.map(x=>`
     <article class="card">
       <div class="card-icon">🏖️</div>
-      <h3>${beach[0]}</h3>
-      <p>${beach[1]}</p>
-      <a class="button"
-         href="${mapsSearch(beach[2])}"
-         target="_blank"
-         rel="noopener">
+      <h3>${x[0]}</h3><p>${x[1]}</p>
+      <a class="button" href="${maps(x[2])}" target="_blank" rel="noopener">
         Άνοιγμα χάρτη
       </a>
-    </article>
-  `).join("");
-}
+    </article>`).join("");
 
-function renderHotels() {
-  const container = document.getElementById("hotelCards");
-
-  container.innerHTML = lerosData.hotels.map(hotel => `
-    <article class="card hotel-card">
-      <img src="${hotel.image}" alt="${hotel.name}" loading="lazy">
+  $("hotelCards").innerHTML=lerosData.hotels.map(x=>`
+    <article class="card">
+      <img src="${x.image}" alt="${x.name}" loading="lazy">
       <div class="card-content">
-        <small>${hotel.area}</small>
-        <h3>${hotel.name}</h3>
-        <p>${hotel.description}</p>
-        <a class="button"
-           href="${hotel.website}"
-           target="_blank"
-           rel="noopener">
+        <small>${x.area}</small><h3>${x.name}</h3>
+        <p>${x.description}</p>
+        <a class="button" href="${x.website}" target="_blank" rel="noopener">
           Επίσημη σελίδα
         </a>
-        <a class="text-link"
-           href="${mapsSearch(hotel.name)}"
-           target="_blank"
-           rel="noopener">
-          Δες στον χάρτη →
+        <a class="text-link" href="${maps(x.name)}" target="_blank">
+          Χάρτης →
         </a>
       </div>
-    </article>
-  `).join("");
-}
+    </article>`).join("");
 
-function renderExperiences() {
-  const container = document.getElementById("experienceCards");
-
-  container.innerHTML = lerosData.experiences.map(experience => `
+  $("experienceCards").innerHTML=lerosData.experiences.map(x=>`
     <article class="card">
-      <div class="card-icon">${experience[0]}</div>
-      <h3>${experience[1]}</h3>
-      <p>${experience[2]}</p>
-      <a class="button"
-         href="${googleSearch(experience[3])}"
-         target="_blank"
-         rel="noopener">
+      <div class="card-icon">${x[0]}</div>
+      <h3>${x[1]}</h3><p>${x[2]}</p>
+      <a class="button" href="${search(x[3])}" target="_blank">
         Περισσότερα
       </a>
-    </article>
-  `).join("");
-}
+    </article>`).join("");
 
-function renderGallery() {
-  const container = document.getElementById("galleryGrid");
-
-  container.innerHTML = lerosData.gallery.map(photo => `
+  $("galleryGrid").innerHTML=lerosData.gallery.map(x=>`
     <figure class="gallery-item">
-      <img
-        src="${photo[1]}"
-        alt="${photo[0]}"
-        loading="lazy"
-        onclick="openImage('${photo[1]}','${photo[0]}')">
-      <figcaption>${photo[0]}</figcaption>
-    </figure>
-  `).join("");
+      <img src="${x[1]}" alt="${x[0]}" loading="lazy"
+      onclick="showImage('${x[1]}','${x[0]}')">
+      <figcaption>${x[0]}</figcaption>
+    </figure>`).join("");
 }
 
-function searchLeros() {
-  const input = document.getElementById("searchInput");
-  const select = document.getElementById("categorySelect");
+function searchLeros(){
+  const text=$("searchInput").value.trim();
+  const category=$("categorySelect").value;
+  const query=text||category;
 
-  const text = input.value.trim();
-  const category = select.value;
-
-  if (!text && !category) {
+  if(!query){
     alert("Γράψε τι ψάχνεις ή επίλεξε κατηγορία.");
-    input.focus();
     return;
   }
 
-  const query = text || category;
-  window.open(googleSearch(query), "_blank");
+  window.open(search(query),"_blank");
 }
 
-function toggleMenu() {
-  const menu = document.querySelector(".nav-links");
-
-  if (menu) {
-    menu.classList.toggle("open");
-  }
+function toggleMenu(){
+  document.querySelector(".nav-links").classList.toggle("open");
 }
 
-function openImage(source, title) {
-  const overlay = document.createElement("div");
-
-  overlay.className = "image-modal";
-  overlay.innerHTML = `
-    <button class="close-modal" aria-label="Κλείσιμο">×</button>
-    <img src="${source}" alt="${title}">
+function showImage(src,title){
+  const modal=document.createElement("div");
+  modal.className="image-modal";
+  modal.innerHTML=`
+    <button class="close-modal">×</button>
+    <img src="${src}" alt="${title}">
     <p>${title}</p>
   `;
 
-  document.body.appendChild(overlay);
+  document.body.appendChild(modal);
+  modal.onclick=e=>{
+    if(e.target===modal||e.target.className==="close-modal")
+      modal.remove();
+  };
+}
 
-  overlay.addEventListener("click", function (event) {
-    if (
-      event.target === overlay ||
-      event.target.classList.contains("close-modal")
-    ) {
-      overlay.remove();
-    }
-  });
+document.addEventListener("DOMContentLoaded",render);
+.text-link{
+  margin:0 22px 20px;
+  color:#a27a43;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.image-modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:20px;
+  background:#183d4bed;
+}
+
+.image-modal img{
+  max-width:92%;
+  max-height:80vh;
+  border-radius:18px;
+}
+
+.image-modal p{color:white}
+
+.close-modal{
+  position:absolute;
+  top:18px;
+  right:25px;
+  border:0;
+  background:none;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
 }
