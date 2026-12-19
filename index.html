@@ -3,57 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leros Atlas | Ο πλήρης οδηγός της Λέρου</title>
-<link rel="stylesheet" href="style.css">
+<title>Leros Atlas | Οδηγός Λέρου</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#294957;background:#faf8f3}
+nav{position:absolute;z-index:2;width:100%;padding:22px 7%;display:flex;justify-content:space-between;color:white;background:#173e4b99}
+nav a{color:white;text-decoration:none;margin-left:18px}.logo{font-size:21px;font-weight:bold}
+.hero{min-height:650px;padding:190px 8%;color:white;background:linear-gradient(#173e4bcc,#173e4b55),url("https://commons.wikimedia.org/wiki/Special:FilePath/Leros%2C%20Greece%20-%20panoramio%20%281%29.jpg") center/cover}
+h1{font-size:clamp(45px,8vw,85px);max-width:700px;margin:20px 0}.hero p{font-size:20px;max-width:560px;line-height:1.6}
+.btn{display:inline-block;padding:14px 22px;border:0;border-radius:25px;background:#c9a66b;color:white;text-decoration:none;font-weight:bold}
+section{padding:60px 8%}.intro{text-align:center;color:#718089}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #29495718}.card img{width:100%;height:190px;object-fit:cover}.card div{padding:20px}.card p{color:#718089;line-height:1.5}
+.soft{background:#e9f0ee}footer{text-align:center;padding:30px;background:#294957;color:white}
+@media(max-width:650px){nav a{display:none}.hero{padding:150px 7% 80px}}
+</style>
 </head>
 <body>
 
 <nav>
-<a class="logo" href="#">LEROS <span>ATLAS</span></a>
-<div class="menu">
-<a href="#explore">Εξερεύνηση</a>
-<a href="#beaches">Παραλίες</a>
-<a href="#experiences">Εμπειρίες</a>
-<a href="#map">Χάρτης</a>
-<a href="#business">Επιχειρήσεις</a>
-</div>
-<button onclick="toggleMenu()">☰</button>
+<div class="logo">LEROS ATLAS</div>
+<div><a href="#places">Μέρη</a><a href="#beaches">Παραλίες</a><a href="#map">Χάρτης</a></div>
 </nav>
 
 <header class="hero">
-<div class="hero-content">
-<small>Ο αυθεντικός ψηφιακός οδηγός της Λέρου</small>
-<h1>Ανακάλυψε τη Λέρο.</h1>
-<p>Παραλίες, διαμονή, γεύσεις, ιστορία και εμπειρίες για ταξιδιώτες και κατοίκους.</p>
-<a class="button" href="#explore">Ξεκίνα την εξερεύνηση</a>
-</div>
+<h1>Ανακάλυψε την αυθεντική Λέρο</h1>
+<p>Παραλίες, ιστορία, τοπία και εμπειρίες για κάθε επισκέπτη.</p>
+<a class="btn" href="#places">Ξεκίνα την εξερεύνηση</a>
 </header>
 
-<section class="search-area">
-<input id="searchInput" placeholder="Τι ψάχνεις στη Λέρο;">
-<select id="category">
-<option value="">Όλες οι κατηγορίες</option>
-<option>Παραλίες</option>
-<option>Ξενοδοχεία</option>
-<option>Εστιατόρια</option>
-<option>Αξιοθέατα</option>
-<option>Δραστηριότητες</option>
-</select>
-<button onclick="searchLeros()">Αναζήτηση</button>
-</section>
-
-<main>
-<section id="explore">
-<small class="label">Εξερεύνησε</small>
-<h2>Όλα όσα χρειάζεσαι</h2>
-<div id="categoryCards" class="grid"></div>
-</section>
-
-<section id="beaches" class="soft">
-<section id="gallery" class="soft">
-  <small class="label">Εικόνες του νησιού</small>
-  <h2>Λέρος σε εικόνες</h2>
-  <div id="photoGallery" class="photo-grid"></div>
-</section>
-</body>
-</html>
+<section id="places">
+<h2>Τα σημαντικότερα σημεία</h2>
+<p class="intro">Πάτησε σε κάθε κάρτα για να ανοίξεις πληροφορίες και χάρτη.</p>
+<div class="grid">
+<article class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/KastroPanteliouPlatanos-1.Leros.jpg">
+<div><h3>Κάστρο Παναγίας</h3><p>Ιστορικό κάστρο με πανοραμική θέα στο νησί.</p>
+<a class="btn" target="_blank" href="https://www.google.com/maps/search/Κάστρο+Παναγίας+Λέρος">Χάρτης</a></div>
+</article>
